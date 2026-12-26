@@ -329,7 +329,12 @@ def install(path, content, previous=None):
             out.flush()
             os.fsync(out.fileno())
         if previous is None:
-            os.link(tmp, path)  # Atomic create, never replace an existing session.
+            # Windows rename refuses existing destinations even in workspaces
+            # where the sandbox denies hard links. POSIX rename can overwrite.
+            if os.name == "nt":
+                os.rename(tmp, path)
+            else:
+                os.link(tmp, path)
         else:
             require(read(path) == previous, "Concurrent edit. Reconcile first")
             os.replace(tmp, path)

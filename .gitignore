@@ -24,3 +24,20 @@ dist/
 /Academy/
 .obsidian/
 .trash/
+
+# Uni_Notes · private course material and generated output
+/PROJECT_HANDOFF.md
+/Chemistry1/
+/Math1/
+/Physics1/
+/*/raw/
+/*/books/
+/*/refs/
+/*/sessions/
+/*/chapter[0-9]*/
+/*/summary.md
+/*/course.json
+/*/*.pdf
+/*/*.html
+/*/*.jpg
+/*/*.png

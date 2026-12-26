@@ -12,6 +12,7 @@ from updates import PROJECT, ROOT, VERSION, read_starter, version
 # Never walk the working tree. A private note can live beside a public file.
 FILES = """
 AGENTS.md CLAUDE.md GEMINI.md LICENSE OBSIDIAN.md PRIVACY.md SECURITY.md SPEC.md
+NOTES.md STUDY.md skills/fantasy-study-pdf.md skills/pdf-print-engine.md skills/persian-board-decoder.md skills/persian-svg-illustrator.md skills/rtl-math-qa.md
 VERSION UPDATES.md docs/PERMISSIONS.md skills/README.md
 skills/assess/DESIGN.md skills/assess/EVIDENCE.md skills/assess/REPORT.md skills/assess/SKILL.md
 skills/correction/SKILL.md skills/course-transfer/SKILL.md

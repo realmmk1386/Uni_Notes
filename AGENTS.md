@@ -1,3 +1,9 @@
+# Uni_Notes + SenPai Academy
+
+فارسی پاسخ بده. برای ساخت یا اصلاح جزوه و چاپ، ابتدا [راهنمای اصلی جزوه](NOTES.md) را کامل بخوان و اجرا کن. در این حالت قواعد آزمون و پنهان کردن جواب مربوط به تدریس تعاملی اعمال نمی شوند. اگر PROJECT_HANDOFF.md یا نمونه فصل در نسخه عمومی موجود نیست، برای نمونه مورد نیاز از کاربر بپرس. عکس اصلی و جلسات خارج از درخواست را تغییر نده.
+
+برای مطالعه، مرور یا آزمون از جزوه، اول [راهنمای اتصال درس](STUDY.md) و سپس قواعد تدریس زیر را اجرا کن. جزوه و خلاصه فقط منبع هستند. سابقه تمرین را جدا نگه دار. برای کار فنی به اطلاعات یادگیری مراجعه نکن.
+
 # SenPai Academy · tutor entry point
 
 This project teaches through conversation. For repository maintenance, handle the engineering task directly. Never inspect learner history or initialize a course for maintenance.

@@ -1,0 +1,823 @@
+/* ==========================================================================
+   Uni_Notes — Modern Arcane Academy Study Guide Stylesheet
+   Based on: skills/fantasy-study-pdf.md & skills/pdf-print-engine.md
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Core Palette */
+  --bg-parchment: #FBF9F5;
+  --bg-surface: #FFFFFF;
+  --ink-primary: #1E1B2E;
+  --ink-secondary: #4B4563;
+  --ink-muted: #6E6784;
+
+  /* Arcane Accents */
+  --indigo-deep: #312E81;
+  --indigo-royal: #4F46E5;
+  --plum-royal: #581C87;
+  --violet-accent: #7C3AED;
+  --gold-accent: #D4AF37;
+  --gold-warm: #D97706;
+  --emerald-accent: #059669;
+  --rose-accent: #DB2777;
+  --border-parchment: #E2D9C8;
+
+  /* Box Surfaces */
+  --box-concept-bg: #EEF2FF;
+  --box-formula-bg: #F5F3FF;
+  --box-prereq-bg: #FFFBEB;
+  --box-example-bg: #ECFDF5;
+  --box-tip-bg: #FDF2F8;
+}
+
+/* --------------------------------------------------------------------------
+   1. Page Setup & Print Pagination Rules
+   -------------------------------------------------------------------------- */
+@page {
+  size: A4;
+  margin: 18mm 15mm 20mm 15mm;
+  background-color: #FBF9F5;
+}
+
+@page :first {
+  margin: 0;
+  background-color: #FBF9F5;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html {
+  direction: rtl;
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+  font-size: 10.5pt;
+  line-height: 1.85;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-parchment);
+  color: var(--ink-primary);
+  font-family: 'Vazirmatn', 'Tahoma', sans-serif;
+  font-feature-settings: "ss01";
+}
+
+/* Subtle screen preview padding; zero in print because @page handles margins */
+@media screen {
+  body {
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 16mm 15mm;
+    box-shadow: 0 0 32px rgba(30, 27, 46, 0.08);
+  }
+  .cover-page {
+    margin: -16mm -15mm 24px -15mm;
+  }
+}
+
+/* Ornamental helper (disabled in print to avoid margin edge clipping) */
+.page-ornaments {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. Cover Page (Auto-Generated Page 1)
+   -------------------------------------------------------------------------- */
+.cover-page {
+  position: relative;
+  width: 100%;
+  min-height: 297mm;
+  height: 297mm;
+  padding: 20mm 18mm;
+  background:
+    radial-gradient(circle at 18% 15%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 82% 85%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+    linear-gradient(160deg, #FBF9F5 0%, #F4EFE6 55%, #EFE9FA 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  page-break-after: always;
+  break-after: page;
+  overflow: hidden;
+}
+
+.cover-frame {
+  position: relative;
+  flex: 1;
+  border: 2px solid var(--gold-accent);
+  border-radius: 18px;
+  padding: 22mm 16mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 0 0 5px rgba(251, 249, 245, 0.9),
+              inset 0 0 0 6.5px rgba(124, 58, 237, 0.32),
+              0 14px 36px rgba(49, 46, 129, 0.08);
+}
+
+.cover-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: center;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--indigo-deep), var(--plum-royal));
+  color: #FEF3C7;
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid var(--gold-accent);
+}
+
+.cover-emblem {
+  margin: 18px auto 8px auto;
+  text-align: center;
+}
+
+.cover-banner {
+  background: linear-gradient(135deg, var(--indigo-deep) 0%, #3F2E8C 50%, var(--plum-royal) 100%);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: 26px 24px;
+  text-align: center;
+  border-bottom: 4px solid var(--gold-accent);
+  box-shadow: 0 12px 28px rgba(49, 46, 129, 0.22);
+  position: relative;
+}
+
+.cover-banner::before,
+.cover-banner::after {
+  content: "✦";
+  position: absolute;
+  top: 14px;
+  color: var(--gold-accent);
+  font-size: 14pt;
+  opacity: 0.85;
+}
+.cover-banner::before { right: 18px; }
+.cover-banner::after { left: 18px; }
+
+.cover-course-code {
+  font-size: 10.5pt;
+  font-weight: 500;
+  color: #FDE68A;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.cover-title {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 28pt;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+
+.cover-subtitle {
+  margin: 10px 0 0 0;
+  font-size: 12pt;
+  font-weight: 400;
+  color: #E0E7FF;
+}
+
+.cover-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px auto;
+  width: 75%;
+  color: var(--gold-accent);
+  font-size: 12pt;
+}
+
+.cover-divider::before,
+.cover-divider::after {
+  content: "";
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(to left, transparent, var(--gold-accent), transparent);
+}
+
+.cover-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.cover-meta-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-parchment);
+  border-top: 3px solid var(--violet-accent);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+
+.cover-meta-label {
+  font-size: 8.5pt;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.cover-meta-value {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--indigo-deep);
+}
+
+.cover-legend {
+  background: rgba(245, 243, 255, 0.75);
+  border: 1px solid #DDD6FE;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.cover-legend-title {
+  font-size: 9.5pt;
+  font-weight: 700;
+  color: var(--indigo-deep);
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.cover-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  font-size: 8.5pt;
+  color: var(--ink-secondary);
+}
+
+.cover-footer {
+  text-align: center;
+  font-size: 9pt;
+  color: var(--ink-muted);
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-parchment);
+}
+
+/* --------------------------------------------------------------------------
+   3. Table of Contents Page (Auto-Generated Page 2)
+   -------------------------------------------------------------------------- */
+.toc-page {
+  page-break-after: always;
+  break-after: page;
+  padding-top: 4px;
+}
+
+.toc-banner {
+  background: linear-gradient(135deg, var(--indigo-deep) 0%, var(--plum-royal) 100%);
+  color: #FFFFFF;
+  padding: 16px 22px;
+  border-radius: 14px;
+  border-bottom: 3px solid var(--gold-accent);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(49, 46, 129, 0.14);
+}
+
+.toc-banner h1 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: 0;
+  font-size: 17pt;
+  font-weight: 800;
+  color: #FFFFFF;
+}
+
+.toc-banner .toc-badge {
+  font-size: 9pt;
+  color: #FDE68A;
+  font-weight: 600;
+}
+
+.toc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toc-session-card {
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-parchment);
+  border-right: 4px solid var(--indigo-royal);
+  border-radius: 12px;
+  padding: 12px 16px;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  box-shadow: 0 2px 10px rgba(30, 27, 46, 0.04);
+}
+
+.toc-session-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toc-session-link {
+  text-decoration: none;
+  color: var(--indigo-deep);
+  font-weight: 700;
+  font-size: 11.5pt;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toc-session-num {
+  display: inline-block;
+  background: var(--box-concept-bg);
+  color: var(--indigo-royal);
+  border: 1px solid #C7D2FE;
+  border-radius: 8px;
+  padding: 2px 10px;
+  font-size: 8.5pt;
+  font-weight: 700;
+}
+
+.toc-sublist {
+  list-style: none;
+  margin: 8px 0 0 0;
+  padding: 6px 14px 0 0;
+  border-top: 1px dashed var(--border-parchment);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 16px;
+}
+
+.toc-sublist li a {
+  text-decoration: none;
+  color: var(--ink-secondary);
+  font-size: 9pt;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.toc-sublist li a::before {
+  content: "❖";
+  color: var(--gold-accent);
+  font-size: 8pt;
+}
+
+/* --------------------------------------------------------------------------
+   4. Session Containers & Fantasy Section Banners
+   -------------------------------------------------------------------------- */
+.session-section {
+  position: relative;
+  z-index: 1;
+}
+
+.session-section + .session-section {
+  page-break-before: always;
+  break-before: page;
+}
+
+.session-banner {
+  background: linear-gradient(135deg, var(--indigo-deep) 0%, #3E3391 55%, var(--plum-royal) 100%);
+  color: #FFFFFF;
+  padding: 16px 22px;
+  border-radius: 14px;
+  border-bottom: 3.5px solid var(--gold-accent);
+  margin: 0 0 18px 0;
+  box-shadow: 0 8px 20px rgba(49, 46, 129, 0.16);
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+.session-banner-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 8.8pt;
+  color: #FDE68A;
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.session-banner h1,
+.session-banner .session-title {
+  margin: 0;
+  padding: 0;
+  border: none;
+  color: #FFFFFF;
+  font-size: 17pt;
+  font-weight: 800;
+  line-height: 1.45;
+  background: none;
+}
+
+.session-banner .session-subtitle {
+  margin: 6px 0 0 0;
+  color: #E0E7FF;
+  font-size: 9.8pt;
+  font-weight: 400;
+}
+
+/* Headings Hierarchy */
+h1, h2, h3, h4 {
+  break-after: avoid;
+  page-break-after: avoid;
+  color: var(--indigo-deep);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 16pt;
+  font-weight: 800;
+  margin: 22px 0 12px 0;
+  padding: 10px 16px;
+  background: linear-gradient(135deg, var(--indigo-deep), var(--plum-royal));
+  color: #FFFFFF;
+  border-radius: 12px;
+  border-bottom: 3px solid var(--gold-accent);
+}
+
+h2 {
+  font-size: 13pt;
+  font-weight: 800;
+  margin: 22px 0 10px 0;
+  padding: 6px 12px 6px 0;
+  color: var(--indigo-deep);
+  border-right: 4px solid var(--gold-accent);
+  border-bottom: 1.5px solid var(--border-parchment);
+  background: linear-gradient(to left, rgba(212, 175, 55, 0.08), transparent);
+  border-radius: 0 8px 0 0;
+}
+
+h2::before {
+  content: "❖ ";
+  color: var(--violet-accent);
+  font-size: 11pt;
+}
+
+h3 {
+  font-size: 11.2pt;
+  font-weight: 700;
+  margin: 16px 0 8px 0;
+  color: var(--plum-royal);
+}
+
+h3::before {
+  content: "✦ ";
+  color: var(--gold-accent);
+  font-size: 9.5pt;
+}
+
+h4 {
+  font-size: 10.5pt;
+  margin: 12px 0 6px 0;
+  color: var(--indigo-royal);
+}
+
+p {
+  margin: 0 0 10px 0;
+  text-align: justify;
+}
+
+ul, ol {
+  margin: 6px 0 12px 0;
+  padding-right: 22px;
+  padding-left: 0;
+}
+
+li {
+  margin-bottom: 5px;
+}
+
+strong, b {
+  color: #161326;
+  font-weight: 700;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--gold-accent), var(--violet-accent), transparent);
+  margin: 18px 0;
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   5. Color-Coded Study Boxes
+   -------------------------------------------------------------------------- */
+.box-concept,
+.box-formula,
+.box-prereq,
+.box-example,
+.box-tip {
+  border-radius: 12px;
+  padding: 13px 16px;
+  margin: 14px 0;
+  box-shadow: 0 4px 14px rgba(30, 27, 46, 0.055);
+  break-inside: avoid;
+  page-break-inside: avoid;
+  position: relative;
+}
+
+.box-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.8pt;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(30, 27, 46, 0.08);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* 1. Concept Scroll (کتیبه دانش / تعریف علمی) */
+.box-concept {
+  background-color: var(--box-concept-bg);
+  border: 1px solid #C7D2FE;
+  border-right: 5px solid var(--indigo-royal);
+}
+.box-concept .box-title {
+  color: #312E81;
+  border-bottom-color: rgba(79, 70, 229, 0.18);
+}
+
+/* 2. Formula Spell (طلسم فرمول / رابطه کلیدی) */
+.box-formula {
+  background: linear-gradient(135deg, var(--box-formula-bg) 0%, #FAF5FF 100%);
+  border: 1.5px solid var(--violet-accent);
+  border-right: 5px solid var(--violet-accent);
+  box-shadow: 0 4px 16px rgba(124, 58, 237, 0.08);
+}
+.box-formula .box-title {
+  color: #5B21B6;
+  border-bottom-color: rgba(124, 58, 237, 0.2);
+}
+.box-formula .formula-main,
+.box-formula .katex-display {
+  text-align: center;
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 10px;
+  font-size: 1.12em;
+}
+.box-formula .formula-legend {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(124, 58, 237, 0.28);
+  font-size: 9.4pt;
+  color: var(--ink-secondary);
+}
+.box-formula .formula-legend ul {
+  margin: 4px 0 0 0;
+}
+
+/* 3. Prerequisite Key (کلید پایه — یادآوری دبیرستان و راهنمایی) */
+.box-prereq {
+  background-color: var(--box-prereq-bg);
+  border: 1px solid #FDE68A;
+  border-right: 5px solid var(--gold-warm);
+}
+.box-prereq .box-title {
+  color: #92400E;
+  border-bottom-color: rgba(217, 119, 6, 0.2);
+}
+
+/* 4. Training Arena / Solved Example (میدان تمرین / مثال حل‌شده) */
+.box-example {
+  background-color: var(--box-example-bg);
+  border: 1px solid #A7F3D0;
+  border-right: 5px solid var(--emerald-accent);
+}
+.box-example .box-title {
+  color: #065F46;
+  border-bottom-color: rgba(5, 150, 105, 0.2);
+}
+.box-example .example-problem {
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(5, 150, 105, 0.18);
+  font-weight: 500;
+}
+.box-example ol.steps,
+.box-example .solution-steps {
+  padding-right: 20px;
+  margin: 6px 0 0 0;
+}
+.box-example ol.steps li::marker {
+  color: var(--emerald-accent);
+  font-weight: 800;
+}
+
+/* 5. Professor's Secret / Exam Tip (راز تخته استاد / نکته امتحانی) */
+.box-tip {
+  background-color: var(--box-tip-bg);
+  border: 1px solid #FBCFE8;
+  border-right: 5px solid var(--rose-accent);
+}
+.box-tip .box-title {
+  color: #9D174D;
+  border-bottom-color: rgba(219, 39, 119, 0.2);
+}
+
+/* Remove trailing margin on last paragraph inside any box */
+.box-concept > :last-child,
+.box-formula > :last-child,
+.box-prereq > :last-child,
+.box-example > :last-child,
+.box-tip > :last-child {
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Whiteboard Photo Cards (Illustrated Plates)
+   -------------------------------------------------------------------------- */
+figure,
+.board-card,
+.whiteboard-card,
+.photo-card {
+  max-width: 88%;
+  margin: 16px auto;
+  padding: 10px 12px;
+  background: #FFFFFF;
+  border: 2px solid var(--border-parchment);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(30, 27, 46, 0.08);
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+figure img,
+.board-card img,
+.whiteboard-card img,
+.photo-card img {
+  display: block;
+  max-width: 100%;
+  max-height: 112mm;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+  object-fit: contain;
+  border: 1px solid #F0ECE3;
+}
+
+figcaption,
+.board-caption {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border-parchment);
+  font-size: 9pt;
+  line-height: 1.65;
+  color: var(--ink-secondary);
+  text-align: center;
+}
+
+figcaption strong,
+.board-caption strong {
+  color: var(--indigo-deep);
+}
+
+/* --------------------------------------------------------------------------
+   7. Inline Scientific SVG Diagrams
+   -------------------------------------------------------------------------- */
+.diagram-card,
+.svg-card,
+.svg-diagram {
+  max-width: 96%;
+  margin: 16px auto;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-parchment);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(49, 46, 129, 0.06);
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+  font-family: 'Vazirmatn', sans-serif !important;
+}
+
+svg text {
+  font-family: 'Vazirmatn', sans-serif !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Tables, Math (KaTeX) & RTL/LTR Isolation
+   -------------------------------------------------------------------------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 9.4pt;
+  background: #FFFFFF;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(30, 27, 46, 0.05);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+thead tr {
+  background: linear-gradient(135deg, var(--indigo-deep), #4338CA);
+  color: #FFFFFF;
+}
+
+th {
+  padding: 9px 10px;
+  font-weight: 700;
+  text-align: right;
+  border-bottom: 2px solid var(--gold-accent);
+}
+
+td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #EDE8DE;
+  vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #F9F8FC;
+}
+
+/* KaTeX RTL Safety & Overflow Prevention */
+.katex {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  font-size: 1.04em;
+}
+
+.katex-display {
+  direction: ltr !important;
+  unicode-bidi: isolate;
+  margin: 10px 0;
+  overflow-x: visible;
+  overflow-y: visible;
+  max-width: 100%;
+}
+
+.katex-display > .katex {
+  max-width: 100%;
+}
+
+[dir="ltr"],
+.ltr,
+code,
+.unit,
+.en-term {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+code {
+  background: #F3F0FA;
+  color: #4C1D95;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  border: 1px solid #E5DFF5;
+}
+
+blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: #F7F4EC;
+  border-right: 4px solid var(--gold-accent);
+  border-radius: 8px;
+  color: var(--ink-secondary);
+  break-inside: avoid;
+  page-break-inside: avoid;
+}

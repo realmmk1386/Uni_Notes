@@ -1,3 +1,15 @@
+# Uni_Notes × SenPai Academy
+
+جزوهٔ فارسی قابل چاپ و تمرین تعاملی با همان جزوه، در یک پروژه.
+
+[شروع مطالعه و مرور](STUDY.md) · [ساخت جزوه](NOTES.md) · [پروژهٔ اصلی سنپای](https://github.com/MatinSenPai/senpai-academy)
+
+برای استفاده از این نسخه، همین فورک را دریافت کن و پوشه را در Codex باز کن. کتاب‌ها، جزوه‌ها و سابقهٔ شخصی در مخزن عمومی نیستند. لینک‌های دانلود در راهنمای اصلی پایین مربوط به سنپای هستند.
+
+> «از جلسهٔ اول فیزیک ۱ یک سؤال تبدیل واحد بده. صبر کن خودم حل کنم و بعد راه‌حلم رو بررسی کن.»
+
+---
+
 <p align="center">
   <strong>فارسی</strong> · <a href="README.md">English</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.pt-BR.md">Português&nbsp;(Brasil)</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.tr.md">Türkçe</a> · <a href="docs/i18n/README.zh-CN.md">简体中文</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a>
 </p>
