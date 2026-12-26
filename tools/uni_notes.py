@@ -10,7 +10,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def sources(root, course):
     if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", course):
         raise ValueError("Invalid course name")
-    folder = root / course
+    folder = root / "Courses" / course
+    if not folder.exists() and not folder.is_symlink():
+        folder = root / course  # Support older checkouts.
     if folder.resolve() != folder or not folder.is_dir():
         raise ValueError("Unknown or linked course folder")
     files = {}

@@ -84,6 +84,10 @@ def strip_html_tags(raw_html: str) -> str:
 
 def resolve_course_dir(course_arg: str) -> Path:
     candidate = Path(course_arg)
+    if candidate.name == course_arg:
+        nested = ROOT_DIR / "Courses" / course_arg
+        if nested.is_dir():
+            return nested.resolve()
     if candidate.is_dir():
         return candidate.resolve()
     under_root = ROOT_DIR / course_arg
@@ -532,7 +536,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "course",
-        help="Course folder name under Uni_Notes (e.g. Physics1, Chemistry1) or path to course directory.",
+        help="Course folder name under Uni_Notes/Courses (e.g. Physics1, Chemistry1) or path to course directory.",
     )
     parser.add_argument("--title", help="Override Persian course title on the cover & header.")
     parser.add_argument("--subtitle", help="Override subtitle on the cover page.")
