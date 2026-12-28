@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تختهٔ حل تمرین | Uni_Notes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1eff6;color:#30244e;font:14px Tahoma,Arial,sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,nav,footer,.group,button,#result{display:flex;align-items:center;gap:8px}
+header{background:#281c4c;color:white;border-bottom:3px solid #deb35e;padding:14px 3%;gap:12px}
+h1{font-size:18px;margin:0}small{font:12px Georgia;color:#f1c775;letter-spacing:1px}
+.logo{color:#f3cc78;width:38px;height:38px}
+button,input,select{font:inherit;color:inherit}
+button,select{border:1px solid transparent;border-radius:10px;background:transparent;padding:9px 12px;cursor:pointer;justify-content:center;white-space:nowrap}
+button:hover,select:hover{background:#eee9fb;color:#482684}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{background:#eae2ff;color:#592ca0;border-color:#c5aff6}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#save{margin-inline-start:auto;background:#ffda8a;color:#352249;font-weight:bold;padding:11px 16px}
+#save:hover{background:#ffeaaf}#download{border-color:#776996}
+nav{flex-wrap:wrap;justify-content:center;background:white;padding:8px;box-shadow:0 2px 6px #37284a0a;gap:10px}
+.group{gap:4px} .group+.group{border-inline-start:1px solid #dedbe7;padding-inline-start:9px}
+.swatch{width:30px;height:30px;background:var(--ink)!important;border-radius:50%;border:3px solid white!important}
+.swatch[aria-pressed=true]{outline:2px solid var(--ink)}
+input[type=range]{width:90px;accent-color:#6339aa;direction:ltr}
+main{flex:1;min-height:180px;display:grid;place-items:center;padding:16px;overflow:hidden}
+canvas{display:block;background:white;box-shadow:0 5px 24px #29194714;border-radius:8px;cursor:crosshair;touch-action:none;user-select:none;max-width:100%}
+canvas[data-paper=dots]{background-image:radial-gradient(#d3cfe0 1px, transparent 1.2px);background-size:2% 3.2%;background-position:center}
+canvas[data-paper=lines]{background-image:linear-gradient(transparent 96%,#e0dded 96%);background-size:100% 5%}
+footer{justify-content:space-between;padding:0 3% 12px;color:#625875;font-size:12px;flex-wrap:wrap}
+#result{background:#e6faef;padding:7px 3%;color:#15583e;flex-wrap:wrap}
+#result[hidden]{display:none}
+#uri{flex:1;min-width:145px;background:white;border:1px solid #adcaba;padding:7px;border-radius:6px;font-size:12px}
+#msg{font-weight:bold}
+@media(max-width:850px),(max-height:620px){header{padding:7px 10px;gap:5px}h1{font-size:14px}small,.logo,.word{display:none}button,select,#save{padding:6px;font-size:12px}nav{gap:5px;padding:4px}.group+.group{padding-inline-start:4px}.swatch{width:26px;height:26px}main{padding:5px}footer{padding:4px 8px}input[type=range]{width:64px}}
+</style>
+<header>
+<svg viewBox="0 0 40 40" class="logo" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9Q12 7 20 14Q28 7 37 9V32Q28 30 20 36Q12 30 3 32ZM20 14V36"/><path fill="currentColor" stroke="none" d="M20 0L22 6L28 8L22 10L20 16L18 10L12 8L18 6Z"/></svg>
+<div><h1>تختهٔ حل تمرین</h1><small>UNI NOTES</small></div>
+<button id="save"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2"/></svg>ذخیره و کپی لینک</button>
+<button id="download" title="دانلود تصویر PNG"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg><span class="word">دانلود تصویر</span></button>
+</header>
+<nav aria-label="ابزارها">
+<div class="group">
+<button data-tool="pen" title="قلم" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M3 21l5-1L21 7l-4-4L4 16ZM14 6l4 4"/></svg><span class="word">قلم</span></button>
+<button data-tool="marker" title="ماژیک"><svg viewBox="0 0 24 24"><path d="M4 17l3-3-1-2L16 2l6 6-10 10-2-1-3 3Zm3-3 3 3M2 22h12"/></svg><span class="word">ماژیک</span></button>
+<button data-tool="line" title="خط‌کش"><svg viewBox="0 0 24 24"><path d="M4 20L20 4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/></svg><span class="word">خط</span></button>
+<button data-tool="eraser" title="پاک‌کن"><svg viewBox="0 0 24 24"><path d="M3 15 15 3l7 7-11 11H9ZM8 10l7 7M10 21h12"/></svg><span class="word">پاک‌کن</span></button>
+</div>
+<div class="group" id="colors"></div>
+<div class="group"><label for="width">ضخامت</label><input id="width" type="range" min="2" max="14" value="4"></div>
+<div class="group">
+<button id="undo" title="واگرد Ctrl+Z"><svg viewBox="0 0 24 24"><path d="M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12"/></svg></button>
+<button id="redo" title="انجام دوباره Ctrl+Y"><svg viewBox="0 0 24 24"><path d="M15 4l6 6-6 6m6-6H10a6 6 0 0 0 0 12"/></svg></button>
+<select id="paper" aria-label="کاغذ"><option value="dots">نقطه‌ای</option><option value="lines">خط‌دار</option><option value="plain">سفید</option></select>
+<button id="clear" title="پاک کردن کل صفحه">پاک کردن</button>
+</div>
+</nav>
+<div id="result" hidden><span id="msg" role="status"></span><input id="uri" dir="ltr" readonly aria-label="لینک آخرین تصویر"><button id="copy">کپی دوباره</button><button id="close" aria-label="بستن">×</button></div>
+<main><canvas width="2400" height="1500" data-paper="dots" aria-label="صفحهٔ نوشتن با قلم، ماوس یا لمس"></canvas></main>
+<footer><span id="draft" role="status">با قلم، ماوس یا انگشت بنویس.</span><span>لینک محلی را در چت Codex همین دستگاه بچسبان و سؤالت را بنویس.</span></footer>
+<script src="/pad.js"></script>
+</html>

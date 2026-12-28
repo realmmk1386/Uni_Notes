@@ -29,7 +29,7 @@ class UniNotes(unittest.TestCase):
         names = ["Courses/Example1/summary.md", "Courses/New1/raw/photo.jpg",
                  "Chemistry1/books/book.pdf", "Physics1/raw/photo.jpg", "Math1/summary.md",
                  "New1/sessions/s01.html", "New1/chapter03/Chapter03-Complete.html",
-                 "Academy/Courses/math1/NEXT.md", "PROJECT_HANDOFF.md"]
+                 "Academy/Courses/math1/NEXT.md", "PROJECT_HANDOFF.md", "Boards/board-test.png"]
         result = subprocess.check_output(["git", "check-ignore", "--no-index", *names],
                                          cwd=Path(__file__).resolve().parents[1], text=True)
         self.assertEqual(result.splitlines(), names)
