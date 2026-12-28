@@ -1,13 +1,13 @@
 # Updating SenPai Academy
 
-Check the installed release in `VERSION`. The 0.7.1 release uses course protocol 0.4. Earlier downloads without this file may identify their release in START.txt or the Git tag. A protocol number alone cannot identify a release.
+Check the installed version in `VERSION`. Versions 0.7.1 and 0.8.0 use course protocol 0.4. Earlier downloads without this file may identify their release in START.txt or the Git tag. A protocol number alone cannot identify a release.
 
 ## Ask your agent
 
 | Request | What happens |
 | --- | --- |
 | “Which version do I have?” | Read the local version only. If unavailable, say so. |
-| “Check for an Academy update” or `/update` | With network permission, compare the installed version with the [latest published release](https://github.com/MatinSenPai/senpai-academy/releases/latest). Report both versions and the release link. Stop. |
+| “Check for an Academy update” | With network permission, compare the installed version with the [latest published release](https://github.com/MatinSenPai/senpai-academy/releases/latest). Report both versions and the release link. Stop. |
 | “Remind me weekly” | Confirm the reminder location and permission to save one date. At the next Academy visit on or after that date, offer a check once. |
 | “Remind me next week” | Move the next reminder forward seven days. |
 | “Turn reminders off” | Delete only the Academy reminder with permission. Keep the course and software intact. |

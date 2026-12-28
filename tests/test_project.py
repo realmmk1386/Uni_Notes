@@ -162,6 +162,10 @@ class Package(unittest.TestCase):
                 self.assertIn(f"{repo}/releases/download/v{version}/academy-starter.zip", body)
                 self.assertIn(f"git clone --depth 1 --single-branch {repo}.git", body)
                 self.assertIn(f"?v={version}#film", body)
+                lang = guide.stem.partition(".")[2] or "en"
+                query = "" if lang in ("en", "fa") else f"&lang={lang}"
+                page = "fa.html" if lang == "fa" else ""
+                self.assertIn(f"https://matinsenpai.github.io/senpai-academy/{page}?v={version}{query}#paths", body)
                 self.assertIn("AGENTS.md", body)
                 self.assertIn("CHAT.md", body)
                 self.assertIn("issues/new/choose", body)

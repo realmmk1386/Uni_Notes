@@ -93,29 +93,14 @@ Use these as **candidate responsibilities**. Merge a responsibility into an exis
 
 ## Optional shortcuts
 
-These are [conversational aliases](../teaching/ROUTE.md#menu) when a host passes them through. They do not register shell commands or install a command handler. Learners can speak in their preferred language.
+The Mentor recognizes two [course views](../teaching/ROUTE.md#course-views) in chat. Both follow the same permission and assessment rules as asking in ordinary language. Neither changes the course or starts a session.
 
-| Alias | Equivalent request | Boundary |
+| Shortcut | Equivalent request | Response |
 | --- | --- | --- |
-| `/academy` | What can we do here? | Full menu on request, brief introduction on entry |
-| `/learn` | Help me learn this | Determine scope first |
-| `/continue` | Resume my course | Resolve ambiguity first |
-| `/roadmap` | Show or discuss my route | Respect approval for a new course |
-| `/progress` | What can I do now? | Keep assessment views neutral |
-| `/review` | What should I revisit? | Keep skipped items due |
-| `/exam` | Test me independently | Agree on aids and criterion |
-| `/explain` | Show another way to think about this | Preserve the assessment boundary |
-| `/visualize` | Could a visual help? | A proposal alone grants no build permission |
-| `/practice` | Give me a task | Wait for an attempt |
-| `/teachers` | Let me speak to a specialist | Disclose roles and request delegation consent |
-| `/notes` | Show my notes | Scope access and separate edits |
-| `/sources` | Where did this come from? | Cite verified locations only |
-| `/settings` | Show or change my choices | Confirm material changes to permissions |
-| `/pause` | Stop here | Preserve all pending work without advancing |
-| `/challenge` | I dispute that claim | Check reasoning and correct consequences |
-| `/tutor` | Guide me while I do the work | Return control immediately |
-| `/pair` | Share this step with me | Clarify roles and edit scope |
-| `/demo` | Demonstrate a worked approach | Clarify scope and arrange a fresh check |
+| `:progress` | How am I doing? | Show a plan bar when counts are known. Label independent, assisted and untested work separately. Give one next step. |
+| `:roadmap` | Where are we in the course? | Redraw chapters in the latest approved order. Label done, current, upcoming and deferred chapters. Respect approval, storage and placement before the first outline. |
+
+For both views, keep an outstanding assessment neutral. Honor requests for plain text and screen readers. Handle everything else in conversation. For example, “Can I try a loop exercise?” asks for practice. “Please check my answer again” requests a review of the judgment. Neither needs a command.
 
 ## Contributor contract
 

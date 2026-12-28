@@ -16,19 +16,20 @@ status: paused
 
 ## Milestones
 
-1 of 3 completed. This counts steps in your plan. Skill evidence is tracked separately.
+`●○○` 1 of 3 completed. This counts steps in your plan. Skill evidence is tracked separately.
 
-- `[x]` Done · بیان اثر تأخیر بدون نسبت دادن انگیزه، جلسهٔ ۱
-- `[ ]` Planned · درخواست یک اقدام مشخص با مهلت قابل مذاکره
-- `[ ]` Planned · توافق روی قدم بعد در یک موقعیت تازه و بدون متن آماده
+- ✓ Done · بیان اثر تأخیر بدون نسبت دادن انگیزه، جلسهٔ ۱
+- ▶ Current · درخواست یک اقدام مشخص با مهلت قابل مذاکره
+- ○ Planned · توافق روی قدم بعد در یک موقعیت تازه و بدون متن آماده
 
 > [!example]- Roadmap
 > ```mermaid
 > flowchart TD
 >     M1["1. Done · بیان اثر تأخیر بدون نسبت دادن انگیزه، جلسهٔ ۱"]
 >     style M1 fill:#dcfce7,stroke:#15803d,color:#14532d
->     M2["2. Planned · درخواست یک اقدام مشخص با مهلت قابل مذاکره"]
+>     M2["2. Current · درخواست یک اقدام مشخص با مهلت قابل مذاکره"]
 >     M1 --> M2
+>     style M2 fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#1e3a8a
 >     M3["3. Planned · توافق روی قدم بعد در یک موقعیت تازه و بدون متن آماده"]
 >     M2 --> M3
 > ```
@@ -43,8 +44,8 @@ Combined challenge in session 4.
 
 | Skill | Evidence | Review |
 | --- | --- | --- |
-| درخواست روشن | Assisted · [Lesson 1](sessions/0001.md) | Now |
-| توضیح اثر تأخیر | Independent · [Lesson 1](sessions/0001.md) | Session 3 |
+| درخواست روشن | ◐ Assisted · [Lesson 1](sessions/0001.md) | Now |
+| توضیح اثر تأخیر | ✓ Independent · [Lesson 1](sessions/0001.md) | Session 3 |
 
 > [!question] Revisit درخواست روشن
 > عبارت «زودتر» به همکار نمی‌گفت چه زمانی قابل قبول است.
@@ -53,4 +54,4 @@ Combined challenge in session 4.
 
 *Generated index. Keep your own thoughts in separate notes.*
 
-<!-- academy-index dbcd87c610d49639719cfc887a2273b716db7fcac32411bcf3377f6caf6c6d5e -->
+<!-- academy-index eb7ce1a9aeaa355185976c49b15ad36ed4378da35e2a284cd3779298144df5f1 -->

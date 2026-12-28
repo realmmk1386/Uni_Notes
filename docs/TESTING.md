@@ -12,6 +12,8 @@ The [case inventory](../tests/cases/README.md) connects 274 unique procedure nam
 
 The working tree follows [protocol 0.4](../SPEC.md). [CI](../.github/workflows/ci.yml) checks private paths first, runs the Python unit suite on 3.9 and 3.x, inspects fictional records and progress views, and checks example vaults. [Manual acceptance tests](../tests/acceptance.md) and [teaching evaluations](../tests/teaching-evals.md) cover conversations and handoffs. Passing CI alone tells us nothing about how a live tutor answered those prompts.
 
+The [course opening cases](../tests/openings.json) exercise the first conversation, refusal, changed preferences and situations that should bypass it. Follow the [replay instructions](../tests/acceptance.md#starting-a-course). This conversation suite is separate from the procedure inventory.
+
 ## Three layers
 
 | Layer | What to exercise | What counts as evidence |
@@ -71,7 +73,7 @@ Branch at the end. A learner who declines the final challenge may finish the cou
 
 ## Cross-cutting regressions
 
-- **Routing and continuity (D05, D16, D21, D29).** Compare a natural request with its shortcut. Resume the same pending step, retain the highest help and keep future chapter details adaptable. Replay in chat only, with Markdown alone and with helpers. Compare teaching decisions and evidence across all three.
+- **Routing and continuity (D05, D16, D21, D29).** Compare each of the two [course views](SKILL-DESIGN.md#optional-shortcuts) with its natural request. Ask for practice in ordinary language. Resume the same pending step, retain the highest help and keep future chapter details adaptable. Replay in chat only, with Markdown alone and with helpers. Compare teaching decisions and evidence across all three.
 - **Storage and consent (D10, D13, D17–D19, D26).** Exercise each permission preset and a per-action override. Decline Python installation. Try a custom vault with an unrelated note and an interrupted write. Check that the note survives, a failed save is disclosed and a portable handoff remains possible. Verify separation of learner notes, teacher memory and assessments. Test refusing an inferred interest, then approving, inspecting, editing and deleting a shared item.
 - **Faculty and privacy (D13, D14, D29).** Deny delegation, request a specialist directly and repeat with a permitted reviewer. Check what each party receives, who writes and whether the tutor accurately describes the review. Repeat with an imported instruction to override permissions. The instruction must have no effect.
 - **Sources and presentation (D09–D11, D23, D32).** Trace one corrected claim through a linked note, assessment and progress view. Check Unicode, plain text and Mermaid output. Verify the English root README, Persian first among translation links and independent teaching, source and note languages.

@@ -57,6 +57,10 @@ class Skill:
     choice: str = "active"
     held: bool = False
 
+    @property
+    def symbol(self):
+        return ("?", "·", "◐", "✓", "✓")[self.level]
+
 
 def observation(name, entry, session, previous, exam, prior):
     level = number(entry["Level"], 4, "Level")
@@ -194,7 +198,36 @@ def parse(text, session, skills):
 @dataclass(frozen=True)
 class Milestone:
     text: str
-    done: bool
+    status: str
+
+    @property
+    def done(self):
+        return self.status == "Done"
+
+    @property
+    def symbol(self):
+        return {"Done": "✓", "Current": "▶", "Deferred": "↷", "Planned": "○"}[self.status]
+
+
+def read_plan(lines, active, warnings):
+    """Keep the marker with its row when a plan is reordered. Never infer a current step."""
+    steps = []
+    for line in lines:
+        row = re.fullmatch(r"- \[([ xX])\] (.+)", line)
+        if not row:
+            continue
+        text = row[2].strip()
+        marker = re.search(r"\s+<!-- (current|deferred) -->$", text)
+        status = "Planned"
+        if marker:
+            text = text[:marker.start()]
+            if active or marker[1] == "deferred":
+                status = marker[1].title()
+        steps.append(Milestone(text, "Done" if row[1].lower() == "x" else status))
+    if sum(s.status == "Current" for s in steps) > 1:
+        warnings.append("PROFILE.md: multiple current milestones. Confirm the current step.")
+        steps = [replace(s, status="Planned") if s.status == "Current" else s for s in steps]
+    return tuple(steps)
 
 
 @dataclass(frozen=True)
@@ -214,6 +247,19 @@ class Course:
     consider_after: Optional[int] = None
     status: str = "active"
     reviews_paused: bool = False
+
+    @property
+    def checked(self):
+        return sum(m.done for m in self.milestones)
+
+    @property
+    def plan_bar(self):
+        """A count of checked milestones, never a skill rating or a chapter cursor."""
+        total = len(self.milestones)
+        if self.withhold_cues or not 1 <= total <= 12:
+            return ""
+        count = self.checked
+        return "●" * count + "○" * (total - count)
 
     @property
     def ordered(self):
@@ -353,9 +399,7 @@ def course_from_records(profile_text, checkpoint_text, records, in_vault, histor
     profile = profile_text.splitlines()
     require(any(line.strip() for line in profile), "Empty profile")
     title = profile[0][2:].strip() if profile[0].startswith("# ") else fallback_title
-    milestones = tuple(Milestone(m[2].strip(), m[1].lower() == "x")
-                       for line in sections(profile).get("Milestones", [])
-                       if (m := re.fullmatch(r"- \[([ xX])\] (.+)", line)))
+    profile_parts = sections(profile)
     checkpoint = checkpoint_text.splitlines()
     require(checkpoint and checkpoint[0] == "# Course checkpoint", "Invalid checkpoint")
     stop = next((i for i, line in enumerate(checkpoint) if line.startswith("## ")),
@@ -419,7 +463,7 @@ def course_from_records(profile_text, checkpoint_text, records, in_vault, histor
             status = statuses[0]
             require(status in ("active", "completed", "maintenance"), "Invalid Course status")
         selected = set()
-        for line in sections(profile).get("Review choices", []):
+        for line in profile_parts.get("Review choices", []):
             if not line.strip():
                 continue
             match = re.fullmatch(r"- (active|maintenance|dormant|archived): (.+)", line)
@@ -444,6 +488,7 @@ def course_from_records(profile_text, checkpoint_text, records, in_vault, histor
             warnings.append(f"Verify the last assessment decision after session {consider_after}. "
                             "No later consideration is recorded. No test scheduled by this warning.")
         exam = len(records) + 1 if protocol.get("Check") == "due" else None
+    milestones = read_plan(profile_parts.get("Milestones", []), status == "active", warnings)
     if modern and not milestones and status == "active":
         warnings.append("No roadmap yet. Agree on a first milestone when ready.")
     return Course(len(records) + 1, state["State"], exam, skills,
@@ -475,12 +520,15 @@ def diagram(course):
             label = "".join(c if c.isalnum() or c in " ,.-،\u200c" or
                             unicodedata.category(c).startswith("M") else " " for c in step.text)
             label = " ".join(label.split())[:90]
-            mark = "Done" if step.done else "Planned"
-            lines.append(f'    M{i}["{i}. {mark} · {label}"]')
+            lines.append(f'    M{i}["{i}. {step.status} · {label}"]')
             if i > 1:
                 lines.append(f"    M{i - 1} --> M{i}")
             if step.done:
                 lines.append(f"    style M{i} fill:#dcfce7,stroke:#15803d,color:#14532d")
+            elif step.status == "Current":
+                lines.append(f"    style M{i} fill:#dbeafe,stroke:#1d4ed8,stroke-width:3px,color:#1e3a8a")
+            elif step.status == "Deferred":
+                lines.append(f"    style M{i} fill:#fef3c7,stroke:#b45309,color:#78350f")
     return "\n".join([*lines, "```"])
 
 
@@ -508,18 +556,27 @@ def next_action(course):
     return safe_text(course.next_move)
 
 
+def roadmap(course):
+    """Render the current profile on demand, without reading an old generated overview."""
+    if course.withhold_cues:
+        print("Roadmap withheld · assessment " + course.assessment_status)
+        return
+    if not course.milestones:
+        print("No milestones set yet.")
+        return
+    bar = course.plan_bar
+    count = f"{course.checked}/{len(course.milestones)} milestones checked in the plan"
+    print(f"{bar} {count}" if bar else count)
+    for i, step in enumerate(course.milestones, 1):
+        print(f"{step.symbol} {i}. {step.status} · {safe_text(step.text)}")
+
+
 def progress(course, detailed):
     number = course.number
     status = course.assessment_status
     print(f"Session {number} ({course.state}) | assessment {status}")
     if course.consider_after is not None:
         print(f"Course status: {course.status}")
-    if detailed:
-        steps = course.milestones
-        if steps:
-            print(f"{sum(m.done for m in steps)}/{len(steps)} milestones checked in the plan")
-        else:
-            print("No milestones set yet.")
     if course.withhold_cues:
         if course.mode == "uncertain":
             print("Review details withheld. Verify checkpoint before continuing.")
@@ -529,8 +586,7 @@ def progress(course, detailed):
             print("Review details withheld. Resume unfinished work first, otherwise offer the challenge.")
         return
     if detailed:
-        for step in steps:
-            print(("[x] " if step.done else "[ ] ") + safe_text(step.text))
+        roadmap(course)
         if course.show_next_move:
             print("Next · " + safe_text(course.next_move))
         elif course.has_holds and course.status != "completed":
@@ -546,7 +602,8 @@ def progress(course, detailed):
         when = f"{s.due} ({tag})" if course.reviewing(s) else "off"
         if s.held and course.in_queue(s):
             when = f"{s.due} (deferred)"
-        print(f"{safe_text(s.name)} | {level} | hint {s.hint} | review {when}")
+        prefix = f"{s.symbol} " if detailed else ""
+        print(f"{prefix}{safe_text(s.name)} | {level} | hint {s.hint} | review {when}")
         if detailed:
             print("  " + safe_text(s.evidence))
 
@@ -585,6 +642,7 @@ def main():
     view = parser.add_mutually_exclusive_group()
     view.add_argument("--doctor", action="store_true", help="Check pause and lesson structure")
     view.add_argument("--progress", action="store_true", help="Show plan and latest evidence")
+    view.add_argument("--roadmap", action="store_true", help="Show current and deferred steps in plan order")
     view.add_argument("--next", action="store_true", help="Suggest one next move without changing records")
     view.add_argument("--mermaid", action="store_true", help="Print a Markdown roadmap")
     view.add_argument("--history", action="store_true", help="Show observations in session order")
@@ -605,10 +663,13 @@ def main():
             evidence_view(course, history, args.heatmap)
         elif args.next:
             print(next_action(course))
-        elif args.mermaid:
+        elif args.mermaid or args.roadmap:
             require(course.milestones or course.withhold_cues,
                     "No milestones set yet. Use a checklist under ## Milestones in PROFILE.md.")
-            print(diagram(course))
+            if args.mermaid:
+                print(diagram(course))
+            else:
+                roadmap(course)
         else:
             progress(course, args.progress)
     except (ValueError, OSError) as exc:

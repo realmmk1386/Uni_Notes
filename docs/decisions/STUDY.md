@@ -78,7 +78,7 @@ Support Mentor-led, learner-supplied and Hybrid sourcing. Default to Hybrid, fol
 
 **Plan for real time constraints** · [v0.4.0](../ROADMAP.md#v040)
 
-Choose Flexible, Goal-based or Deadline-driven planning during Discovery. Leave dates open, estimate toward a goal, or work backwards from a fixed date respectively. Allow switching anytime. Re-estimate from observed pace and let the learner choose trade-offs.
+Use any stated constraints in the opening. When scheduling is needed, offer Flexible, Goal-based or Deadline-driven planning. Leave dates open, estimate toward a goal, or work backwards from a fixed date respectively. Allow switching anytime. Re-estimate from observed pace and let the learner choose trade-offs.
 
 **Trade-off.** Fixed calendars break under interruptions. Completely open plans fail learners with deadlines. Estimates can mislead unless assumptions and uncertainty stay visible.
 

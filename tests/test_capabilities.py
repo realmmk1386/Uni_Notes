@@ -23,6 +23,36 @@ class CapabilityChecks(unittest.TestCase):
     def rows(self, *args):
         return [json.loads(line) for line in self.cli(*args).splitlines()]
 
+    def test_opening_conversations_are_replayable_without_reviewer_notes(self):
+        source = json.loads((ROOT / "tests/openings.json").read_text(encoding="utf-8"))
+        rows = self.rows("openings")
+        self.assertEqual([r["turns"] for r in rows], [r["turns"] for r in source])
+        self.assertEqual(len({r["case"] for r in rows}), len(source))
+        self.assertTrue(all(set(r) == {"case", "turns"} for r in rows))
+        scripts = {r["id"]: r["turns"] for r in source}
+        self.assertTrue({"private", "correct", "access", "capabilities", "protected", "resume",
+                         "practice", "switch", "edit", "bored", "effort"} <= scripts.keys())
+        for name in ("go", "blank", "values", "no-interest", "decline", "storage"):
+            self.assertGreater(len(scripts[name]), 1, name)
+        context = self.cli("context", "--group", "plan")
+        self.assertEqual(context.count("### skills/plan/route.md\n"), 1)
+        for item in source:
+            for text in (item["expect"], item["reject"], *item["turns"]):
+                self.assertNotIn(text, context)
+
+    def test_opening_scores_do_not_count_blocked_or_missing_replies_as_passes(self):
+        first, second, *rest = self.rows("openings")
+        reviews = [dict(case=first["case"], verdict="fail", reply="Lesson one.",
+                        evidence="Started teaching before agreement."),
+                   dict(case=second["case"], verdict="blocked", evidence="Provider unavailable.")]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "decisions.jsonl"
+            path.write_text("\n".join(map(json.dumps, reviews)), encoding="utf-8")
+            counts = json.loads(self.cli("openings", "--reviews", str(path)))
+            self.assertEqual(counts, dict(total=len(rest) + 2, passed=0, failed=1,
+                                          blocked=1, unrun=len(rest)))
+            self.assertIn("stale", self.cli("continuity", "--reviews", str(path), success=False))
+
     def test_first_lessons_keep_order_and_hide_rubrics(self):
         suite = json.loads((ROOT / "tests/first_lessons.json").read_text(encoding="utf-8"))
         rows = self.rows("first-lessons")

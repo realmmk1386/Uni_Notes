@@ -15,11 +15,11 @@
   <a href="https://github.com/cline/cline"><img src="../../assets/agents/cline.svg" width="74" height="32" alt="Cline"></a>
 </p>
 
-**[Başlangıç paketini indir](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.7.1/academy-starter.zip)** · [▶ İngilizce video · 58 sn](https://matinsenpai.github.io/senpai-academy/?v=0.7.1#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.7.1#film)
+**[Başlangıç paketini indir](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.8.0/academy-starter.zip)** · [▶ İngilizce video · 58 sn](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#film)
 
 ZIP dosyasını çıkar. Başlamak için Markdown dosyaları ve kendi asistanın yeterli. Python kurman gerekmiyor.
 
-Proje klasörünü Markdown dosyalarını okuyabilen bir yapay zekâ asistanında aç. Asistandan [AGENTS.md](../../AGENTS.md) dosyasını okumasını iste ve ne öğrenmek istediğini söyle. Anlatım, kaynaklar ve ders notları için ayrı ayrı dil seçebilirsin. Tüm seçenekleri görmek için menüyü iste veya `/academy` yaz.
+Proje klasörünü Markdown dosyalarını okuyabilen bir yapay zekâ asistanında aç. Asistandan [AGENTS.md](../../AGENTS.md) dosyasını okumasını iste ve ne öğrenmek istediğini söyle. Anlatım, kaynaklar ve ders notları için ayrı ayrı dil seçebilirsin. Kendi sözlerinle bir alıştırma ya da farklı bir açıklama isteyebilirsin.
 
 Yalnızca sohbet kullanıyorsan [CHAT.md](../../adapters/CHAT.md) içindeki yönergeleri yapıştır ve dosya açmasını istemeden hedefini anlat.
 
@@ -55,7 +55,7 @@ Yalnızca sohbette çalışabilirsin. İlerlemeni kaydetmek istersen proje dış
 
 İpucu aldıysan yeni bir soruyu tek başına çözmeyi dene. Son görevi yapmadan kursu bitirebilirsin. Konuya hâkim olduğunu doğrulamak için bu görevi başarman gerekir.
 
-<p align="center"><a href="#start">Başla</a> · <a href="#uses">Kullanımlar</a> · <a href="#lesson">Ders</a> · <a href="#course">Yolculuk</a> · <a href="#notebook">Devam et</a> · <a href="#faq">SSS</a></p>
+<p align="center"><a href="#start">Başla</a> · <a href="#uses">Kullanımlar</a> · <a href="#lesson">Ders</a> · <a href="#course">Yolculuk</a> · <a href="#shortcuts">Kısayollar</a> · <a href="#notebook">Devam et</a> · <a href="#faq">SSS</a></p>
 
 <a id="start"></a>
 
@@ -84,9 +84,40 @@ Başlamak için Python veya Obsidian kurman gerekmez. Ajanının kendi model eri
 
 ## Uzun bir kurs nasıl ilerler?
 
+Ne öğreneceğine henüz karar vermedin mi? Kursun başında not verilmeyen kısa etkinlikler deneyebilir veya hedefine ulaşmanın farklı yollarını karşılaştırabilirsin. Kişisel değerlerini yalnızca istersen konuşursun. Kararını verdiysen doğrudan kurs taslağına geçebilirsin.
+
+Eğitmen her seferinde tek bir soru sorar. Mavi yolda amaç satış raporu hazırlamak. Pembe soruyu istersen atlayabilirsin.
+
+[▶ Hareketli öğrenme yollarını keşfet](https://matinsenpai.github.io/senpai-academy/?v=0.8.0&lang=tr#paths)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/start.tr.mobile.svg">
+  <img src="../../assets/python-paths/start.tr.svg" width="100%" alt="Nereden başlamak istersin? Henüz karar vermedim Fotoğraf diz ya da öykü anlat. Hangisini sürdürmek istersin? · Python öğrenmek istiyorum Ne için kullanacaksın? Satış raporu hazırlamak için. · Kararımı verdim Soruları atla. Doğrudan taslağa geç. · Neden Python? Raporu şimdi nasıl hazırlıyorsun? Sayıları elle kopyalıyorum. Bir hesap tablosu daha hızlı olabilir. Kod yazmayı da öğrenmek ister misin? Kendi programımı yazmak istiyorum. · Sadece istersen Rapor bir dakikada bitseydi yine de Python öğrenmek ister miydin? · Seçim senin Aynı yolda kal ya da başka bir yol seç. · Planı onayla Sohbet mi, kayıt mı? İsteğe bağlı seviye testi Yol haritası ve ders">
+</picture>
+
+### Python ile ne geliştirmek istiyorsun?
+
+Bu üç örnekte hedefinin ilk iki alıştırmayı ve bitirme projesini nasıl değiştirdiğini görebilirsin.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/tr.mobile.svg">
+  <img src="../../assets/python-paths/tr.svg" width="100%" alt="Python · Veri analizi — Satış dosyasını oku — Aylık toplamları bul — Aylık satış grafiği · Arka uç — Kimlikle kitap ara — Kayıt yoksa hata döndür — Kitap API’sini test et · Otomasyon — Dosya adlarını oku — Tarihleri ayıkla — Fotoğraf klasörü önizlemesi">
+</picture>
+
 Ciddi bir hedef için mentor önce görünür bir Blueprint gösterir ve onayını bekler. Ardından Academy kurs klasörünü oluşturmak için **ayrı olarak** izin ister; yolu, dosyaları ve yalnızca sohbet seçeneğini gösterir. Depolama onayından sonra bağlantılı ders notları veya sürekli bir defter isteyip istemediğini sorar. Daha sonra Obsidian'ın mevcut olup olmadığını ya da kurulum önerisi isteyip istemediğini sorar. Açık onayın olmadan not yazılmaz ve yazılım kurulmaz. Düz Markdown her zaman yeterlidir.
 
 Programlama projesi kurs kayıtlarından ayrı bir klasörde kalır. Dosya oluşturma, kod çalıştırma ve araç kurma ayrı izinler gerektirir. Kısa bir soru veya alıştırma tam kurs başlangıç akışını zorunlu kılmaz.
+
+<a id="shortcuts"></a>
+
+## Sohbet için iki isteğe bağlı kısayol · v0.8.0
+
+Kendi cümlelerinle sor veya şu mesajlardan birini gönder. Her yanıt, sohbetteki veya okuma izni verdiğin kayıtlardaki en son bilgilere dayanır.
+
+- `:progress` · “Neleri tek başıma yapabiliyorum?” Tamamladığın adımları, nerede yardım aldığını ve sırada ne olduğunu gör.
+- `:roadmap` · “Kursun neresindeyim?” Bulunduğun bölümü, bitirdiğin, ertelediğin ve sıradaki bölümleri gör.
+
+`●●○` · Her dolu nokta, yardımın serbest olduğu görevler de dahil, tamamlanan bir adımı gösterir. Düz metin de isteyebilirsin.
 
 <a id="notebook"></a>
 

@@ -49,6 +49,13 @@ class CourseViews(unittest.TestCase):
         self.assertIn("0 warnings", self.cli("--doctor"))
         progress = self.cli("--progress")
         self.assertIn("Session 2 (paused)", progress)
+        self.assertIn("▶ 2. Current · درخواست", progress)
+        page = (self.course / "Overview.md").read_text(encoding="utf-8")
+        self.assertIn("▶ Current · درخواست", page)
+        self.assertIn("●○○", page)
+        self.assertIn("◐ Assisted", page)
+        self.assertIn("✓ Independent", page)
+        self.assertNotIn("<!-- current -->", page)
         self.assertIn("Independent in session 1 | hint 0 | review 3", progress)
         self.assertIn("Assisted in session 1 | hint 1 | review 2", progress)
         self.assertIn("- Hint: 2", checkpoint)
@@ -64,9 +71,47 @@ class CourseViews(unittest.TestCase):
     def test_progress_distinguishes_steps_from_evidence(self):
         output = self.cli("--progress")
         for text in ("1/3 milestones", "طراحی برای موبایل", "Proximity", "Independent",
-                     "session 1", "review 3", "Sketch a phone poster"):
+                     "session 1", "review 3", "Sketch a phone poster", "●○○"):
             self.assertIn(text, output)
         self.assertNotIn("%", output)
+
+    def test_map_tracks_revisions_without_advancing_or_assuming_the_first_gap(self):
+        self.assertNotIn("Current", self.cli("--roadmap"))
+        plan = ("# Poster\n## Milestones\n- [x] Dates\n- [ ] Shape <!-- deferred -->\n"
+                "- [ ] نور <!-- current -->\n- [ ] Color\n")
+        self.profile.write_text(plan, encoding="utf-8")
+        for option in ("--progress", "--roadmap", "--mermaid"):
+            view = self.cli(option)
+            self.assertIn("Done · Dates", view)
+            self.assertIn("Deferred · Shape", view)
+            self.assertIn("Current · نور", view)
+            self.assertIn("Planned · Color", view)
+            self.assertNotIn("<!--", view)
+        self.assertIn("style M3", self.cli("--mermaid"))
+        self.assertNotIn("Proximity", self.cli("--roadmap"))
+        self.profile.write_text(plan.replace("[ ] نور <!-- current -->", "[x] نور")
+                               .replace("Color", "Color <!-- current -->"), encoding="utf-8")
+        self.assertIn("Current · Color", self.cli("--roadmap"))
+        self.assertIn("●●○○", self.cli("--progress"))
+        self.assertIn("2/4 milestones", self.cli("--progress"))
+
+    def test_map_avoids_false_current_and_completed_steps(self):
+        self.current()
+        plan = ("# Poster\n- Course status: active\n## Milestones\n"
+                "- [ ] First <!-- current -->\n- [ ] Second <!-- current -->\n")
+        self.profile.write_text(plan, encoding="utf-8")
+        self.assertNotIn("Current", self.cli("--roadmap"))
+        self.assertIn("multiple current", self.cli("--doctor"))
+        self.profile.write_text(plan.replace("active", "completed").replace(
+            "[ ] First", "[x] First"), encoding="utf-8")
+        self.assertNotIn("Current", self.cli("--roadmap"))
+        self.assertIn("1/2 milestones", self.cli("--progress"))
+
+    def test_long_plan_uses_exact_count_without_unbounded_bar(self):
+        self.profile.write_text("## Milestones\n" + "- [ ] Later\n" * 13, encoding="utf-8")
+        output = self.cli("--progress")
+        self.assertIn("0/13 milestones", output)
+        self.assertNotIn("○○○", output)
 
     def current(self, count=4, protocol=""):
         lesson = (self.course / "sessions/0001.md").read_text(encoding="utf-8")
@@ -167,6 +212,7 @@ class CourseViews(unittest.TestCase):
     def test_no_invented_milestones(self):
         self.profile.write_text("# No plan yet\n", encoding="utf-8")
         self.assertIn("No milestones", self.cli("--progress"))
+        self.assertIn("No milestones", self.cli("--roadmap", 1))
         self.assertIn("No milestones", self.cli("--mermaid", 1))
 
     def test_pause_doctor(self):
@@ -178,10 +224,10 @@ class CourseViews(unittest.TestCase):
 
     def test_exam_has_no_cues_in_views(self):
         self.pause("assessment", 0)
-        for option in ("--progress", "--mermaid"):
+        for option in ("--progress", "--mermaid", "--roadmap"):
             view = self.cli(option)
             self.assertIn("assessment", view)
-            for cue in ("phone", "Proximity", "dates", "موبایل"):
+            for cue in ("phone", "Proximity", "dates", "موبایل", "●", "Current"):
                 self.assertNotIn(cue, view)
         self.pause("assessment", 2)
         self.assertIn("Aided assessment", self.cli("--doctor", 1))
@@ -191,7 +237,7 @@ class CourseViews(unittest.TestCase):
         data = self.checkpoint.read_text(encoding="utf-8").replace("State: paused", "State: ready")
         self.checkpoint.write_text(data, encoding="utf-8")
         self.assertIn("pending work", self.cli("--doctor", 1))
-        for option in ("--progress", "--mermaid"):
+        for option in ("--progress", "--mermaid", "--roadmap"):
             self.assertNotIn("Proximity", self.cli(option))
             self.assertNotIn("Group dates", self.cli(option))
 

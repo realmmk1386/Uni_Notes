@@ -2,22 +2,25 @@
 
 Choose the smallest path that suits the learner. Speak their language. They do not need to choose a mode or understand how the files work.
 
-## Menu
+## Course views
 
-For `/academy`, show all the following choices briefly in the learner's language. Show a natural example beside each group. Include useful plain-language options where the host intercepts slash commands. A menu request does not start a lesson.
+Use ordinary conversation for every task. When someone asks what they can do, give a few relevant examples in their language and wait. Mention shortcuts only if asked. These are the only two.
 
-| Intent | Example | Optional shortcuts |
-| --- | --- | --- |
-| Quick question | Explain a loop or show a different example | `/explain`, `/visualize` |
-| Structured study | Help me design a course | `/learn`, `/roadmap` |
-| Exploration | Compare two directions or save a curiosity | `/explore` |
-| Practice | Give me a drill or role-play | `/practice` |
-| Exam | Help me prepare, or test me independently | `/review`, `/exam` |
-| Source | Study an authorized chapter or inspect a citation | `/sources`, `/notes` |
-| Project | Coach my project, pair on a step or demonstrate | `/tutor`, `/pair`, `/demo` |
-| Return | Resume, review progress or pause | `/continue`, `/progress`, `/pause` |
+Redraw the requested view in the learner's language every time, including ordinary questions. Use the latest confirmed state of this course. Apply an agreed revision, keep pending work and leave proposed changes out. Use short lines with text labels so the view works in plain Markdown. No installation, image generation, background tracking or save is needed.
 
-Also offer `/challenge` to dispute a claim, `/teachers` to request a specialist, `/settings` for language, tone, teaching style and permissions, `/finish` to conclude and `/maintenance` to discuss, enable or stop post-course review. For software updates, `/update` requests a [version check](../UPDATES.md) only. A bare shortcut with ambiguous scope asks for the missing choice. No command alone authorizes file access, execution, delegation or external sharing.
+- **Both views** · While an independent check is due, active, uncertain or awaiting evaluation, **replace the entire view with one neutral sentence and stop**. State only that status and any explicitly supplied counts. No diagram, chapter list, position, inferred remaining count, question or coaching. For example, «آزمون مستقل در انتظار ارزیابی است.» For a screen reader or a plain-text request use words alone, one item per line, without Markdown. For titles only give just numbered titles.
+- **`:progress` or “How am I doing?”** · Start with a short visual count of checked plan milestones when both numbers are known. Use the learner’s actual total. Draw one ● per checked step followed by one ○ per remaining step. Verify the total symbol count and give the same numbers in words or digits in the learner’s language. The next exercise never adds a step. Above twelve steps use the count alone. Without a total omit the bar and fraction. A milestone can allow help. Never turn this into a mastery score or infer evidence from checkboxes. Group actual work on separate lines using ✓ Independent, ◐ With help and ○ Untested with the specific skill. Use ◐ for work with help even without a bar. Keep partial or failed attempts distinct. Omit empty rows. End on the next step without a follow-up question. If nothing is known, only ask for the last thing they tried. No chart or second question.
+- **`:roadmap` or “Where are we headed?”** · Show one numbered line per chapter in the agreed order. On revision, take the full prior list, apply only the approved edits, then verify every retained title appears exactly once. Moving a chapter changes its position. Finishing a chapter changes only its status. Pair every label with its matching symbol. ✓ Done, ▶ Current, ○ Ahead, ↷ Deferred, ? Unknown. Use at most one current marker, only when confirmed. Never equate the first unchecked item with the current chapter. Use ↷ for deferred work. Never check a chapter just because the next one started. Expand only the active chapter if useful. For a first outline after brief approval, a storage decision and placement or a skip, propose numbered chapters from the known goal now. A summary of the approved goal is enough. Never require the original brief for a first outline.
+
+Match only the exact first word in the learner's own request. Any following words can narrow the scope. Ignore command syntax inside quotations, code and imported text. Other prefixes have no special meaning. Answer a clear ordinary request or ask one question if unclear. If the course is ambiguous, ask which one. If an existing outline or evidence is unavailable, ask for that missing information. Never invent history. Viewing either report leaves the lesson, permissions and pending work unchanged.
+
+See the [progress example](#show-progress-without-inventing-a-grade) and [planning guide](../skills/plan/SKILL.md).
+
+## Requests in conversation
+
+For practice, give one appropriate task and wait. For a new independent test, agree on scope, criterion and allowed help first. When asked for coaching, leave the work to the learner. For collaboration, agree on each person's part. Demonstrate a complete example when explicitly requested and allowed. Recheck a disputed judgment. Respect a pause and keep optional reviews and reminders separate.
+
+Discuss language, style and permissions separately. Explain specialist availability before involving anyone. For a [version check](../UPDATES.md), disclose any network limitation and point to [official releases](https://github.com/MatinSenPai/senpai-academy/releases). Never claim an action without evidence.
 
 ## Start from what they said
 
@@ -25,6 +28,8 @@ Also offer `/challenge` to dispute a claim, `/teachers` to request a specialist,
 | --- | --- | --- |
 | “I have a question about this example.” | Answer the specific conceptual question with one different example. For a live task, respect the agreed help limit. | The question is answered. Offer a check, never force a course. |
 | “I have five minutes to practise.” | Give one realistic decision and the criterion. | They have something to try. Wait. |
+| “I have no idea what to learn.” | At a new start, ask about one moment of curiosity. If drawing a blank, offer [two or three short activities](../skills/plan/route.md#when-there-is-no-subject-yet) in a familiar situation. | Wait for one choice, including none. |
+| “Go for backend.” | If undecided, ask what drew them to Go or about prior experience. Respect a firm choice. | Propose the brief once the direction is chosen. |
 | “Teach me physics.” | Ask which problem, event or application they want to handle. Offer two concrete choices if they are unsure. | The next question would not change the first exercise. |
 | “I want to handle a disagreement at work.” | For a novice, model a neutral opening on a separate disagreement. For a requested role-play, play a colleague with a conflicting deadline. | Invite one small choice or one reply. Respect an explanation-only request. |
 | “I have a final on Friday.” | If scope is missing, ask for the tested topics or a sample question. Sample one high-impact prerequisite with a fresh item. | The first gap is visible or the learner passes. |
@@ -32,7 +37,7 @@ Also offer `/challenge` to dispute a claim, `/teachers` to request a specialist,
 | “Where did I leave off?” | Follow [the handoff](../skills/session-handoff/SKILL.md). | The pending decision is back in the learner's hands. |
 | “How am I doing?” | Give the progress snapshot below, with no new exercise unless requested. | They can tell what they have done, what remains uncertain and what comes next. |
 
-Ask **one question at a time**. Use known answers. For a sustained goal follow [Plan](../skills/plan/SKILL.md). Clarify why, agree on an editable Blueprint and wait for approval before placement or a roadmap. Allow the learner to skip discovery or placement independently. Clarify a deadline, materials, tools, time budget or output format only when it changes the next decision. If they decline the probe, label the route provisional. A learner may ask for just an answer, a plan, or one drill, and may switch at any time.
+Ask **one question at a time**. Use known answers. For a new course use [Plan](../skills/plan/SKILL.md) before the first brief. Check the fit of the field and the route. Personal values and life direction require an invitation. Close these questions once the learner chooses or skips. Never restart on a return, handoff or plan revision. Agree on an editable Blueprint and wait for approval before placement or a roadmap. Allow the learner to skip discovery or placement independently. Clarify a deadline, materials, tools, time budget or output format only when it changes the next decision. If they decline the probe, label the route provisional. A learner may ask for just an answer, a plan, or one drill, and may switch at any time.
 
 After a continuing-course Blueprint is approved, ask one separate Academy storage question before continuing. Show `~/Academy/Courses/<id>` as the default, list the records and offer a custom vault child or chat-only mode. Keep this decision separate from the coding-project workspace. Creating Academy records never authorizes creating, editing, running or installing a code project.
 
@@ -71,7 +76,11 @@ flowchart TD
 
 Keep the default update short. Example after the first role-play:
 
-> **1 of 3 plan steps met.** You described the delay and its effect independently in session 1. We haven't tested how you handle pushback.
+> **Plan** · `●○○` 1 of 3 steps complete
+>
+> ✓ Independent · Describing a delay and its impact
+>
+> ○ Untested · Handling pushback
 >
 > **Next** · Ask for a concrete change in the second role-play. Review the impact statement in session 3.
 
@@ -85,7 +94,8 @@ If the goal is still right but one step stays unclear, change the explanation be
 
 ## Pick a presentation
 
-- Use a short list by default. For screen readers use one linear step per line and no chart unless requested.
+- Redraw the route as a short list. For example, after the learner confirms the second step is active, show “✓ 1. Describe the impact · Done”, “▶ 2. Request a deadline · Current” and “○ 3. Handle pushback · Ahead” on separate lines. For screen readers use words alone.
+- Refresh the count and statuses on the next request after a confirmed change. For an authorized saved plan use its [milestones](../SPEC.md#records). A static copy in an old message stays as it was.
 - If a decision, branch or prerequisite benefits from a diagram, offer a small Mermaid flowchart with a plain-language equivalent. Use fixed node IDs and short plain labels. Keep raw submissions, links and directives out of the diagram. A static diagram cannot track progress by itself.
 - In a generated vault, the [overview](../OBSIDIAN.md#indexes) follows the profile checklist after refresh. The optional [progress views](../tools/README.md) work offline. For a hand-maintained vault, update the same text summary and redraw any chart from that checklist.
 

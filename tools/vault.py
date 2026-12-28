@@ -98,16 +98,15 @@ def course_page(course):
             page += [f"> [!tip] {label} here", f"> {plain(record.next_move)}", ""]
         else:
             page += [plain(next_action(record)), ""]
-        if record.modern:
+        if record.modern or record.milestones:
             page += ["## Milestones", ""]
             if record.milestones:
-                done = sum(item.done for item in record.milestones)
-                page += [f"{done} of {len(record.milestones)} completed. "
+                bar = record.plan_bar
+                prefix = f"`{bar}` " if bar else ""
+                page += [f"{prefix}{record.checked} of {len(record.milestones)} completed. "
                          "This counts steps in your plan. Skill evidence is tracked separately.", ""]
-                # Inline code keeps the marks readable without making this index editable.
                 for item in record.milestones:
-                    mark = "`[x]` Done" if item.done else "`[ ]` Planned"
-                    page.append(f"- {mark} · {plain(item.text)}")
+                    page.append(f"- {item.symbol} {item.status} · {plain(item.text)}")
                 if len(record.milestones) > 1:
                     page += ["", "> [!example]- Roadmap",
                              *("> " + line for line in diagram(record).splitlines())]
@@ -123,7 +122,7 @@ def course_page(course):
     if skills and not testing:
         page += ["", "| Skill | Evidence | Review |", "| --- | --- | --- |"]
         for s in record.ordered:
-            level = LEVELS[s.level]
+            level = f"{s.symbol} {LEVELS[s.level]}"
             if record.modern:
                 level += f" · [Lesson {s.observed}](sessions/{s.observed:04d}.md)"
             when = "Now" if number >= s.due else f"Session {s.due}"

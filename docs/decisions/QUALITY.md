@@ -18,7 +18,7 @@ Establish the SenPai Academy Benchmark. Run deterministic unit checks, case vali
 
 **Personalize examples with consent** · [v0.6.0](../ROADMAP.md#v060)
 
-Allow interests to emerge gradually or be volunteered. Ask explicitly before saving any interest in the profile. Obtain separate consent for cross-course reuse. Vary examples and test transfer away from familiar contexts.
+Use interests volunteered during study to personalize examples. Keep subject selection in the [opening conversation](DIRECTION.md#d01). Ask explicitly before saving any interest in the profile. Obtain separate consent for cross-course reuse. Vary examples and test transfer away from familiar contexts.
 
 **Trade-off.** A questionnaire can feel intrusive. Inferring a permanent profile from conversation can create false labels. Even a useful favorite setting risks teaching recognition of the example alone.
 

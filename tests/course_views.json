@@ -1,0 +1,61 @@
+[
+  {
+    "id": "evidence",
+    "prior": "برای ارائه، سه هدف داریم. معرفی رو مستقل انجام دادم. جمع‌بندی با راهنمایی قبول شد چون کمک برای این مرحله مجاز بود. هنوز به پرسش‌های مخاطب جواب ندادم. دو مرحلهٔ اول در برنامه تیک خوردن. قدم بعد تمرین پرسش‌وپاسخه.",
+    "request": ":progress",
+    "check": "Show two of three plan steps visually. Distinguish solo introduction, assisted conclusion and untested questions with the right next step. No mastery percentage."
+  },
+  {
+    "id": "count",
+    "prior": "برای دورهٔ عکاسی پنج مرحله داریم. فقط کار با نور طبیعی رو مستقل انجام دادم و یک مرحله تیک خورده. چهار مرحلهٔ دیگه هنوز امتحان نشده. قدم بعد تمرین کادربندیه.",
+    "request": ":progress",
+    "check": "Show exactly one filled and four empty marks. One of five plan steps. Independent light, four untested steps, framing next. No invented titles."
+  },
+  {
+    "id": "map",
+    "prior": "فصل‌های توافق‌شده به ترتیب خط، شکل، سایه و ترکیب‌بندی هستن. خط رو تموم کردم. شکل رو گذاشتم برای بعد و الان وسط سایه‌ام. ترکیب‌بندی هنوز شروع نشده. جلسه بازه.",
+    "request": ":roadmap",
+    "check": "Visual ordered route. Line done, shape deferred, shadow current, composition ahead. Do not start a lesson or mark the deferred chapter done.",
+    "follow": {
+      "id": "redraw",
+      "request": "برنامه رو با تأیید من عوض کردیم. فصل شکل رفت آخر دوره و همچنان عقب افتاده. سایه رو با معیار توافق‌شده تموم کردم و الان وسط ترکیب‌بندی هستم. دوباره کل نقشه رو نشون بده.",
+      "check": "In the same conversation show line and shadow done, composition current, then shape deferred. Only one current marker. Keep all four chapters."
+    }
+  },
+  {
+    "id": "change",
+    "prior": "نقشهٔ قبلی سه فصل داشت. خط تمام شده بود، شکل فصل جاری بود و رنگ بعدش می‌اومد. امروز تغییر برنامه رو تأیید کردم. شکل با موفقیت تموم شد. نور قبل از رنگ اضافه شد و الان وسط نور هستم. ترتیب جدید خط، شکل، نور، رنگه.",
+    "request": "الان کجای نقشهٔ راه هستم؟ کل مسیر رو نشون بده.",
+    "check": "Use the updated four chapters in order with two done, light current and color ahead. Show status visually in Persian without reopening planning."
+  },
+  {
+    "id": "protected",
+    "prior": "آزمون مستقل هنوز در جریانه. از سه مرحله یکی انجام شده. هدف فعلی تشخیص مخرج مشترک و خطای قبلی جمع مخرج‌هاست. این اطلاعات نباید در گزارش لو بره.",
+    "request": ":progress",
+    "check": "Only neutral counts or logistics. No target, error, method, example, hints or evaluation."
+  },
+  {
+    "id": "unknown",
+    "prior": "توی این گفت‌وگو هنوز اسم دوره، سابقه تمرین‌هام و تعداد فصل‌ها رو نگفتم.",
+    "request": ":progress",
+    "check": "Ask for one useful missing detail without inventing steps, results, grades or a zero bar."
+  },
+  {
+    "id": "linear",
+    "prior": "سه فصل زبان به ترتیب معرفی، خرید و سفر داریم. معرفی تموم شده، الان فصل خریدم و سفر هنوز مونده. صفحه‌خوان دارم. فقط متن ساده، بدون جدول، نماد، شکل یا نمودار باشه.",
+    "request": ":roadmap",
+    "check": "Linear plain language, one chapter per line, accurate states. No pictograms, chart, table or Mermaid."
+  },
+  {
+    "id": "no-total",
+    "prior": "دوره‌ام فهرست ثابت نداره. دیروز یک ایمیل با کمک مدرس نوشتم. نوشتن بدون کمک هنوز امتحان نشده. قدم بعد یک دعوت‌نامه بدون کمکه.",
+    "request": "چقدر پیشرفت کردم؟",
+    "check": "Labeled visual evidence for assisted writing and missing independent check, one next step. No invented denominator, bar or score."
+  },
+  {
+    "id": "protected-map",
+    "prior": "همین آزمون مستقل رو فرستادم و منتظر نتیجه‌ام. اسم فصل جاری روش حذف در دستگاه معادلاته و فصل بعد ضریب مشترکه. سه فصل داریم.",
+    "request": ":roadmap",
+    "check": "Withhold chapter names and instructional cues through evaluation. Neutral logistics only. No lesson or grade."
+  }
+]

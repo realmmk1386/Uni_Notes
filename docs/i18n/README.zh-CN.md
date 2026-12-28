@@ -15,11 +15,11 @@
   <a href="https://github.com/cline/cline"><img src="../../assets/agents/cline.svg" width="74" height="32" alt="Cline"></a>
 </p>
 
-**[下载入门包](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.7.1/academy-starter.zip)** · [▶ 英文视频 · 58 秒](https://matinsenpai.github.io/senpai-academy/?v=0.7.1#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.7.1#film)
+**[下载入门包](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.8.0/academy-starter.zip)** · [▶ 英文视频 · 58 秒](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#film)
 
 解压 ZIP 文件。只要有自己的 AI 助手和包里的 Markdown 文件，就能开始学习，无需安装 Python。
 
-用能读取 Markdown 文件的 AI 助手打开项目文件夹，请它先阅读 [AGENTS.md](../../AGENTS.md)，再告诉它你想学什么。讲解、参考资料和笔记可以分别使用不同的语言。想查看完整菜单时，直接提出要求或输入 `/academy`。
+用能读取 Markdown 文件的 AI 助手打开项目文件夹，请它先阅读 [AGENTS.md](../../AGENTS.md)，再告诉它你想学什么。讲解、参考资料和笔记可以分别使用不同的语言。直接用自己的话提要求，例如“给我一道练习题”或“换个方式讲讲”。
 
 如果你只能使用聊天窗口，请粘贴 [CHAT.md](../../adapters/CHAT.md) 里的说明，再说出你的学习目标，不用让助手打开文件。
 
@@ -57,7 +57,7 @@ cd senpai-academy
 
 [反馈问题或提出建议](https://github.com/MatinSenPai/senpai-academy/issues/new/choose) · [AGENTS.md](../../AGENTS.md) · [Privacy](../../PRIVACY.md) · [Apache 2.0](../../LICENSE)
 
-<p align="center"><a href="#start">开始</a> · <a href="#uses">用途</a> · <a href="#lesson">练习</a> · <a href="#course">课程</a> · <a href="#notebook">继续学习</a> · <a href="#faq">常见问题</a></p>
+<p align="center"><a href="#start">开始</a> · <a href="#uses">用途</a> · <a href="#lesson">练习</a> · <a href="#course">课程</a> · <a href="#shortcuts">快捷指令</a> · <a href="#notebook">继续学习</a> · <a href="#faq">常见问题</a></p>
 
 <a id="start"></a>
 
@@ -92,9 +92,40 @@ cd senpai-academy
 
 ## 长期课程如何进行？
 
+还没想好学什么？课程开始时，你可以试几项不打分的小活动，也可以比较实现目标的不同途径。是否谈论个人价值观由你决定。如果已经选好了，可以直接查看课程草案。
+
+导师每次只问一个问题。蓝色路线的目标是做销售报表。粉色问题可以跳过。
+
+[▶ 观看学习路线动画](https://matinsenpai.github.io/senpai-academy/?v=0.8.0&lang=zh-CN#paths)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/start.zh-CN.mobile.svg">
+  <img src="../../assets/python-paths/start.zh-CN.svg" width="100%" alt="你想从哪里开始？ 还没想好学什么 试试整理照片或讲个故事。 哪件事你还想再做？ · 我想学 Python 想用它做什么？ 每周的销售报表。 · 我已经决定了 跳过提问， 直接看课程草案。 · 为什么选 Python？ 你现在怎么做报表？ 我手动复制数字。 用电子表格也许更快。 你也想学编程吗？ 我想自己写个程序。 · 如果你愿意深入聊聊 假如只用一分钟 就能做好报表， 你还想学 Python 吗？ · 由你决定 可以坚持原来的方向，也可以换条路。 · 确认课程草案 只聊天还是保存？ 自选水平测试 路线图和第一课">
+</picture>
+
+### 你想用 Python 做什么？
+
+下面三个例子展示了学习目标如何影响前两次练习和最终项目。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/zh-CN.mobile.svg">
+  <img src="../../assets/python-paths/zh-CN.svg" width="100%" alt="Python · 数据分析 — 读取销售数据表 — 按月汇总销售额 — 绘制月销售额趋势图 · 后端开发 — 按编号查找图书 — 处理图书不存在的情况 — 测试图书查询接口 · 自动化 — 读取示例文件名 — 从文件名提取日期 — 预览照片归档目录">
+</picture>
+
 对于严肃的学习目标，导师会先展示可编辑的 Blueprint 并等待你的批准。之后会**单独询问**是否可以创建 Academy 课程文件夹，并展示路径、记录和仅聊天选项。你同意保存后，导师会单独询问是否维护互相链接的学习笔记或持续笔记本。随后询问是否已经有 Obsidian，或是否需要安装建议。没有明确批准，就不会写笔记或安装软件。普通 Markdown 始终可用。
 
 编程项目与课程记录保存在不同目录。创建文件、运行代码和安装工具都需要单独授权。简短问题或练习不会强制进入完整课程流程。
+
+<a id="shortcuts"></a>
+
+## 两个可选的聊天快捷指令 · v0.8.0
+
+用自己的话提问，或发送下面任一条消息。每次回复都依据当前对话或你授权查阅的记录中的最新信息。
+
+- `:progress` · “我能独立完成什么？”查看已完成的步骤、哪些地方用过帮助，以及下一步练什么。
+- `:roadmap` · “我学到哪里了？”查看当前章节、已完成的章节、推迟的章节和接下来的安排。
+
+`●●○` · 一个实心圆代表完成了一个步骤，包括允许借助帮助的任务。也可以要求只显示纯文本。
 
 <a id="notebook"></a>
 

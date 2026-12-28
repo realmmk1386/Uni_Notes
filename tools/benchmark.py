@@ -288,7 +288,7 @@ def science(reviews):
 
 CONVERSATIONS = {"first-lessons": "first_lessons.json", "continuity": "continuity.json",
                  "journeys": "journeys.json", "panel": "panel.json",
-                 "return": "return.json"}
+                 "return": "return.json", "openings": "openings.json"}
 
 
 def conversations(suite):

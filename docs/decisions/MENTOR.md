@@ -18,11 +18,11 @@ On first contact, give a short introduction to useful capabilities in the learne
 
 **Accept ordinary language and shortcuts** · [v0.3.0](../ROADMAP.md#v030)
 
-Treat natural language as the primary interface. Provide optional slash shortcuts for common intentions when the host forwards them. Resolve both through the same Mentor and permission checks.
+Handle all requests in conversation. Offer only two optional shortcuts, `:progress` for current evidence and `:roadmap` for the course outline. Both follow the same permission checks as their conversational equivalents.
 
-**Trade-off.** Commands make frequent actions efficient but can conflict with host syntax. A conversational equivalent keeps all features accessible without memorizing commands.
+**Trade-off.** Two recurring questions benefit from short names. Learners can ask for practice, a pause, a grading correction or any other action in their own words.
 
-**Acceptance check.** “Where did I stop?” and `/continue` recover the same pending state. A blocked slash command has a plain-language equivalent. Neither can bypass selection when two courses match.
+**Acceptance check.** “How am I doing?” and `:progress` give the same evidence. “Show my course outline” and `:roadmap` show the same chapters. Neither starts a lesson. A request for practice gets an exercise without a list of commands.
 
 *Revisit if a command requires a separate parser or acquires powers missing from its conversational equivalent.*
 

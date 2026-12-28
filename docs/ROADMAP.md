@@ -2,7 +2,9 @@
 
 [Design 0.1.0-draft.3](README.md) · Implementation reference · Protocol 0.4
 
-**[v0.7.1](../CHANGELOG.md)** · Ask separately before creating Academy records, maintaining linked study notes, using or installing Obsidian, and creating a coding workspace. Plain Markdown and chat-only teaching remain available. The public starter and release notes now point to v0.7.1.
+**[v0.8.0](../CHANGELOG.md)** · Compare learning paths before the first course brief and keep the learner's choice final. Show [progress and the current route](../teaching/ROUTE.md#course-views) in chat and in the local course tools. The proposed scope below is broader. This update adds no badge system or separate Review Center.
+
+**[v0.7.1](../CHANGELOG.md)** · Ask separately before creating Academy records, maintaining linked study notes, using or installing Obsidian, and creating a coding workspace. Plain Markdown and chat-only teaching remain available.
 
 **[v0.6.0](../CHANGELOG.md)** · Check the next teaching decision against explicit evidence. Measure transfer on a changed problem and record comparable uninterrupted intervals separately. The public starter and release notes now point to v0.6.0.
 

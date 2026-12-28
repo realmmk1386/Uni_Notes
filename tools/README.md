@@ -31,13 +31,15 @@ Try these read-only commands on the public examples. For personal progress, subs
 
 ```sh
 python3 tools/academy.py --progress tests/fixtures/vault/Courses/feedback
+python3 tools/academy.py --roadmap examples/obsidian/Courses/design
 python3 tools/academy.py --next tests/fixtures/vault/Courses/feedback
 python3 tools/academy.py --mermaid examples/obsidian/Courses/design
 python3 tools/academy.py --doctor tests/fixtures/course
 ```
 
 - **Next** suggests a single next move. Unfinished work comes first. In 0.4, “consider now” asks the Mentor whether an assessment would add evidence. An outstanding test is a separate decision. Completed courses suppress review suggestions. A learner who opts into maintenance uses the same queue on return. The helper has no background tasks. To defer offers, use [Review holds](../SPEC.md#scheduling) in a 0.4 checkpoint. A free-text request in Next has no scheduling effect. For a held skill the tool preserves the original review date. During an unresolved check it hides clues even after graduation.
-- **Progress** counts checklist items under `## Milestones` in PROFILE, shows the next action and cites the latest observed lesson, aid, evidence and review for each skill. It never converts the checklist into a grade.
+- **Progress** counts checked plan milestones. Up to twelve steps it shows a compact bar. For longer plans the exact count stays visible. It shows the next action and separately cites the latest observed lesson, aid, evidence and review for each skill. A count of checked steps never gives a mastery score.
+- **Roadmap** reads the latest `## Milestones` in PROFILE on each run. Each row has a status in words and a mark. Use [optional position markers](../OBSIDIAN.md#indexes) for the current or deferred steps. Conflicting current marks yield no active step and a doctor warning. Each command is read-only. For a generated vault the overview updates at the next authorized refresh.
 - **Mermaid** prints a fenced flowchart in plan order. Copy it into a private Markdown note that supports Mermaid. The full checklist is the text equivalent. Only simple label characters survive and long labels are shortened. The output is a snapshot. If there are no steps, add a real milestone first.
 - **Doctor** applies the same structural checks, then reports incomplete 0.3 or 0.4 pause fields, pending work marked ready, missing reflections and missing lesson-to-overview link markup in vault courses. Legacy pauses and legacy missing lesson structure get warnings. A record error exits with status 1. Warnings alone exit with 0. A 0.4 pause at evaluation (`Mode: evaluated`) or in later practice (`AfterExam: yes`) needs one `- Verdict: ...` line in Pending evidence. When upgrading an earlier draft, verify the original judgment and label it before resuming. Doctor checks its presence. It cannot verify the truth of a claim, infer the contents of a missing attempt, or check every Markdown destination. For index freshness run the separate vault check.
 
@@ -82,6 +84,8 @@ Use only approved [Academy Native](../skills/review/cards.md#plain-text-intercha
 
 Use the [capability benchmark](../tests/cases/README.md) to check coverage, prepare plain learner prompts or count reviewer decisions. The default `check` runs offline and makes no model calls.
 
+Use `python3 -B tools/benchmark.py openings` for [course opening conversations](../tests/acceptance.md#starting-a-course), including cases where no questions about interests should be asked.
+
 Use `context --group teach` to prepare a fixed tutor brief for that collection, `lessons` to export the [multi-turn scenarios](../tests/lessons/README.md), and `score --reviews a.jsonl --peer b.jsonl` to compare independent reviews of the same capability replies. None of these commands send data or require a key.
 
 ## Check a generated interactive explanation
@@ -96,7 +100,11 @@ It checks local resources, no dynamic execution or network calls, reversible con
 
 ## Build the Markdown starter
 
-Run `python3 tools/build_starter.py /path/to/academy-starter.zip` from the full checkout. The command accepts a new file only, packages an explicit set of teaching files and validates the result with the installer's checks. For an unpublished preview add `--link-tag v0.6.0` to keep optional external links on the last published release. Build again without that override for publication. Test the extracted folder as a new workspace.
+Run `python3 tools/build_starter.py /path/to/academy-starter.zip` from the full checkout. The command accepts a new file only, packages an explicit set of teaching files and validates the result with the installer's checks. For an unpublished preview add `--link-tag v0.8.0` to keep optional external links on the last published release. Build again without that override for publication. Test the extracted folder as a new workspace.
+
+### README diagrams
+
+Edit `tools/course_start.json` for the opening conversation or `tools/python_paths.json` for the three projects. For text changes, [refresh the font subsets](../assets/python-paths/type/README.md) to cover the new characters. Run `python3 -B tools/python_paths.py` from the repository root to rebuild both layouts in `assets/python-paths/`. Keep the matching README image descriptions in sync. Check the longest lines at desktop and phone widths, including Arabic and Persian.
 
 ### Learning trials
 

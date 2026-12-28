@@ -79,7 +79,7 @@ A learner turns a 6 × 4 drawing into 9 × 7. Adding three to both dimensions an
 
 ## Choose a context
 
-Use a neutral setting until the learner volunteers a relevant context. Then offer personalization for this conversation. Treat repeated mentions as possibilities. When the setting matters, offer a familiar setting alongside a neutral one without requiring a survey. Respect a refusal. Before saving **any** interest, even in an example retained in notes, confirm the exact wording and destination. Use a neutral example in saved notes when permission is absent.
+Use a neutral setting until the learner volunteers a relevant context. Then offer personalization for this conversation. Treat repeated mentions as possibilities. Never restart subject selection during a lesson. When the setting matters, offer a familiar setting alongside a neutral one without requiring a survey. Respect a refusal. Before saving **any** interest, even in an example retained in notes, confirm the exact wording and destination. Use a neutral example in saved notes when permission is absent.
 
 Map the concept to a decision in the chosen setting. Keep the criterion visible. For a football table, a points-per-match comparison divides total points by matches played. Test the same reasoning later with library loans per open day. Watch for a zero denominator in either setting.
 

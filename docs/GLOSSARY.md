@@ -10,7 +10,7 @@ Use these meanings in design discussions, fictional test cases and future work i
 | --- | --- |
 | Mentor | The conversational coordinator and sole writer of Academy records |
 | Faculty | Teaching roles that can be handled by one agent or explicitly authorized participants |
-| Discovery | A conversation that clarifies the desired change, alternatives, constraints and purpose of serious study |
+| Discovery | An optional part of starting a new course, before the first brief. Helps choose a subject or check whether a route serves the goal |
 | Learning Blueprint | The brief the learner can correct and approve before an ongoing course is planned |
 | Roadmap | The learner's chapter outline with outcomes and criteria. The separate [product roadmap](ROADMAP.md) plans software releases |
 | Stage | A numbered responsibility in the Mentor's routing index, such as 07 Assessment |

@@ -15,11 +15,11 @@
   <a href="https://github.com/cline/cline"><img src="../../assets/agents/cline.svg" width="74" height="32" alt="Cline"></a>
 </p>
 
-**[スターターキットをダウンロード](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.7.1/academy-starter.zip)** · [▶ 英語の動画を見る（58 秒）](https://matinsenpai.github.io/senpai-academy/?v=0.7.1#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.7.1#film)
+**[スターターキットをダウンロード](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.8.0/academy-starter.zip)** · [▶ 英語の動画を見る（58 秒）](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#film)
 
 ZIP ファイルを展開します。手元の AI エージェントと同梱の Markdown ファイルだけで始められます。Python のインストールは不要です。
 
-Markdown ファイルを読める AI アシスタントでプロジェクトのフォルダーを開きます。まず [AGENTS.md](../../AGENTS.md) を読むように頼み、学びたいことを伝えてください。解説、参考資料、ノートはそれぞれ別の言語を選べます。「メニューを全部見せて」と頼むか、`/academy` と入力すると、使える機能を確認できます。
+Markdown ファイルを読める AI アシスタントでプロジェクトのフォルダーを開きます。まず [AGENTS.md](../../AGENTS.md) を読むように頼み、学びたいことを伝えてください。解説、参考資料、ノートはそれぞれ別の言語を選べます。「練習問題を出して」「別の方法で説明して」のように、普段の言葉で頼めます。
 
 チャットしか使えない場合は、[CHAT.md](../../adapters/CHAT.md) の指示を貼り付けて、学びたいことを伝えてください。ファイルを開くように頼む必要はありません。
 
@@ -57,7 +57,7 @@ Python のループのデバッグや、物理のグラフの読み取り、面�
 
 [不具合の報告・改善の提案](https://github.com/MatinSenPai/senpai-academy/issues/new/choose) · [AGENTS.md](../../AGENTS.md) · [Privacy](../../PRIVACY.md) · [Apache 2.0](../../LICENSE)
 
-<p align="center"><a href="#start">始める</a> · <a href="#uses">用途</a> · <a href="#lesson">練習</a> · <a href="#course">コース</a> · <a href="#notebook">再開</a> · <a href="#faq">FAQ</a></p>
+<p align="center"><a href="#start">始める</a> · <a href="#uses">用途</a> · <a href="#lesson">練習</a> · <a href="#course">コース</a> · <a href="#shortcuts">ショートカット</a> · <a href="#notebook">再開</a> · <a href="#faq">FAQ</a></p>
 
 <a id="start"></a>
 
@@ -92,9 +92,40 @@ Python のループのデバッグや、物理のグラフの読み取り、面�
 
 ## 長いコースの進み方
 
+何を学ぶか迷っていたら、コースの最初に採点のない短い課題を試したり、目標に合う学び方を比べたりできます。自分の価値観について話すかどうかは自由です。すでに決めている場合は、そのままコース案に進めます。
+
+講師は一度に一つずつ質問します。青いルートの目標は売上報告書の作成です。ピンクの質問には答えなくてもかまいません。
+
+[▶ 学習ルートをアニメーションで見る](https://matinsenpai.github.io/senpai-academy/?v=0.8.0&lang=ja#paths)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/start.ja.mobile.svg">
+  <img src="../../assets/python-paths/start.ja.svg" width="100%" alt="どこから始めますか？ まだ迷っています 写真の整理か物語作り。 またやりたいのはどちら？ · Python を学びたい 何に使いたいですか？ 週ごとの売上報告です。 · もう決めています 質問を飛ばして コース案を確認できます。 · なぜ Python ですか？ 今はどうやって集計していますか？ 数字を手でコピーしています。 表計算ソフトなら早いかもしれません。 プログラミング自体にも興味がありますか？ 自分でプログラムを書きたいです。 · 希望する場合だけ もし報告書が１分で 作れたとしても、 Python を学びたいですか？ · 決めるのはあなた 今の道を進んでも、変えても大丈夫。 · コース案に同意 チャットか保存か レベル確認は任意 学習計画と最初の授業">
+</picture>
+
+### Python で何を作りたいですか？
+
+目標によって最初の2つの練習と最終課題がどう変わるか、3つの例で見てみましょう。
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/ja.mobile.svg">
+  <img src="../../assets/python-paths/ja.svg" width="100%" alt="Python · データ分析 — 売上のCSVを読み込む — 月ごとに売上を集計する — 月別の売上をグラフにする · バックエンド — ID で本を検索する — 本がない場合に対応する — 書籍検索 API をテストする · 自動化 — ファイル名を読み込む — 名前から日付を取り出す — 写真の整理結果をプレビュー">
+</picture>
+
 本格的な目標では、メンターが先に Blueprint を表示して同意を待ちます。その後、Academy のコースフォルダーを作成してよいか**別に確認**し、パス、記録、チャットだけの選択肢を示します。保存に同意した後、リンクされた学習ノートや継続ノートを作るかを別に尋ねます。続いて Obsidian が利用可能か、インストールの提案が必要かを尋ねます。明示的な同意なしにノートを書いたりソフトウェアをインストールしたりしません。通常の Markdown はいつでも使えます。
 
 コーディングプロジェクトはコース記録と別の場所に置きます。ファイル作成、実行、ツールのインストールはそれぞれ別の許可が必要です。短い質問や練習は完全なコース開始手順を強制しません。
+
+<a id="shortcuts"></a>
+
+## チャットで使える2つのショートカット · v0.8.0
+
+自分の言葉で質問しても、次のメッセージを送ってもかまいません。会話や閲覧を許可した記録の最新情報をもとに表示します。
+
+- `:progress` · 「自分でできるようになったことは？」終えた課題、助けを借りた点、次の練習を確認できます。
+- `:roadmap` · 「今どこまで進んだ？」現在の章、終えた章、後回しにした章、これからの章を確認できます。
+
+`●●○` · 黒丸は完了したステップを表します。助けを借りてもよい課題も含みます。文字だけの表示も頼めます。
 
 <a id="notebook"></a>
 

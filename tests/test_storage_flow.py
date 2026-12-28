@@ -10,6 +10,21 @@ class StorageFlowContract(unittest.TestCase):
     def read(self, relative):
         return (ROOT / relative).read_text(encoding="utf-8")
 
+    def test_interest_questions_stay_inside_the_course_opening(self):
+        for name in ("AGENTS.md", "adapters/CHAT.md"):
+            with self.subTest(name=name):
+                text = self.read(name)
+                self.assertIn("start of a new course, before the first brief", text)
+                self.assertIn("No separate mode, command or menu entry", text)
+                self.assertIn("only by explicit invitation", text)
+        routing = self.read("teaching/ROUTE.md")
+        self.assertIn("I have no idea what to learn.", routing)
+        self.assertNotRegex(routing.lower(), r":discover|discovery lab|interest profiler|riasec")
+        route = self.read("skills/plan/route.md")
+        self.assertIn("## Before the first brief", route)
+        self.assertIn("No grading, placement, course lesson, session count or learning record", route)
+        self.assertIn("Cross-course use needs separate approval", route)
+
     def test_plan_orders_blueprint_storage_and_placement(self):
         text = self.read("skills/plan/SKILL.md")
         blueprint = text.index("**01 Blueprint.")

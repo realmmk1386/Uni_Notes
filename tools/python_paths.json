@@ -1,0 +1,74 @@
+{
+  "en": [
+    "Project",
+    ["Data analysis", "Read a sales CSV", "Group sales by month", "Chart monthly sales"],
+    ["Backend", "Return one book by ID", "Handle a missing book", "Test a book lookup API"],
+    ["Automation", "Parse sample filenames", "Extract the dates", "Preview a photo archive"]
+  ],
+  "fa": [
+    "پروژه",
+    ["تحلیل داده", "فایل فروش رو بخون", "فروش هر ماه رو جمع بزن", "نمودار فروش ماهانه"],
+    ["بک‌اند", "کتاب رو با شناسه پیدا کن", "برای کتاب ناموجود خطا بده", "تست وب‌سرویس کتاب"],
+    ["خودکارسازی", "اسم چند فایل فرضی رو بخون", "تاریخ رو از اسم‌ها دربیار", "پیش‌نمایش پوشه‌های عکس"]
+  ],
+  "ar": [
+    "المشروع",
+    ["تحليل البيانات", "اقرأ ملف المبيعات", "اجمع مبيعات كل شهر", "رسم المبيعات الشهرية"],
+    ["تطوير الخادم", "ابحث عن كتاب برقم التعريف", "عالج حالة غياب الكتاب", "اختبار واجهة البحث عن الكتب"],
+    ["الأتمتة", "اقرأ أسماء ملفات تجريبية", "استخرج التواريخ منها", "معاينة مجلدات الصور"]
+  ],
+  "es": [
+    "Proyecto",
+    ["Análisis de datos", "Lee un CSV de ventas", "Suma las ventas por mes", "Gráfico de ventas al mes"],
+    ["Backend", "Busca un libro por su ID", "Gestiona un ID inexistente", "Prueba una API de libros"],
+    ["Automatización", "Lee nombres de archivo", "Extrae las fechas", "Vista previa del álbum"]
+  ],
+  "de": [
+    "Projekt",
+    ["Datenanalyse", "Umsatzdaten einlesen", "Monatssummen bilden", "Monatsumsatz als Grafik"],
+    ["Backend", "Buch über die ID finden", "Fehlende Bücher erkennen", "Eine Bücher-API testen"],
+    ["Automatisierung", "Dateinamen einlesen", "Datum extrahieren", "Fotoordner als Vorschau"]
+  ],
+  "fr": [
+    "Projet",
+    ["Analyse de données", "Lire un CSV de ventes", "Faire le total par mois", "Courbe des ventes"],
+    ["Backend", "Trouver un livre par ID", "Gérer les livres absents", "Tester une API de livres"],
+    ["Automatisation", "Lire des noms de fichiers", "Extraire les dates", "Aperçu des dossiers photo"]
+  ],
+  "pt-BR": [
+    "Projeto",
+    ["Análise de dados", "Leia o CSV de vendas", "Some as vendas por mês", "Gráfico de vendas mensais"],
+    ["Backend", "Busque um livro pelo ID", "Trate um ID inexistente", "Teste uma API de livros"],
+    ["Automação", "Leia nomes de arquivos", "Extraia as datas", "Prévia das pastas de fotos"]
+  ],
+  "tr": [
+    "Proje",
+    ["Veri analizi", "Satış dosyasını oku", "Aylık toplamları bul", "Aylık satış grafiği"],
+    ["Arka uç", "Kimlikle kitap ara", "Kayıt yoksa hata döndür", "Kitap API’sini test et"],
+    ["Otomasyon", "Dosya adlarını oku", "Tarihleri ayıkla", "Fotoğraf klasörü önizlemesi"]
+  ],
+  "hi": [
+    "प्रोजेक्ट",
+    ["डेटा विश्लेषण", "बिक्री की CSV फ़ाइल पढ़ें", "हर महीने की बिक्री जोड़ें", "मासिक बिक्री का ग्राफ़"],
+    ["बैकएंड", "आईडी से किताब खोजें", "किताब न मिले तो संदेश दें", "किताबों की API जाँचें"],
+    ["ऑटोमेशन", "नमूना फ़ाइलों के नाम पढ़ें", "नामों से तारीखें निकालें", "फ़ोटो फ़ोल्डर का पूर्वावलोकन"]
+  ],
+  "zh-CN": [
+    "项目",
+    ["数据分析", "读取销售数据表", "按月汇总销售额", "绘制月销售额趋势图"],
+    ["后端开发", "按编号查找图书", "处理图书不存在的情况", "测试图书查询接口"],
+    ["自动化", "读取示例文件名", "从文件名提取日期", "预览照片归档目录"]
+  ],
+  "ja": [
+    "制作課題",
+    ["データ分析", "売上のCSVを読み込む", "月ごとに売上を集計する", "月別の売上をグラフにする"],
+    ["バックエンド", "ID で本を検索する", "本がない場合に対応する", "書籍検索 API をテストする"],
+    ["自動化", "ファイル名を読み込む", "名前から日付を取り出す", "写真の整理結果をプレビュー"]
+  ],
+  "ko": [
+    "프로젝트",
+    ["데이터 분석", "매출 CSV 파일 읽기", "월별 매출 합산하기", "월별 매출 그래프 그리기"],
+    ["백엔드", "ID로 도서 검색하기", "도서가 없는 경우 처리하기", "도서 검색 API 테스트하기"],
+    ["자동화", "예시 파일 이름 읽기", "이름에서 날짜 추출하기", "사진 폴더 미리 보기"]
+  ]
+}

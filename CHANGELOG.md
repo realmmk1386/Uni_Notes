@@ -1,5 +1,23 @@
 # SenPai Academy changes
 
+## v0.8.0 · 2026-12-28 · Choosing a path and seeing progress
+
+### English
+
+- At the start of a new course, compare the learner's goal with the path they have in mind. Offer short, ungraded activities when they have no subject yet. Respect a firm choice, a correction or a request to skip.
+- Keep two optional shortcuts. `:progress` separates checked steps from independent, assisted and untested work. `:roadmap` redraws the approved route, including the current chapter and any deferred steps. All activities remain available through ordinary conversation.
+- Show the latest plan in the local reader and refreshed Obsidian indexes. Keep assessment views neutral and offer plain text for screen readers. Existing protocol 0.4 records need no migration.
+- Show how a first conversation turns into a course, compare three Python projects and explain both shortcuts in all twelve README languages. Each diagram embeds a font for its script and has a compact layout for phones. [Explore the animated paths](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#paths) in the guide.
+- The [fictional scenarios](tests/course_views.json) cover missing evidence, assistance, assessment privacy and route changes. A model can still mislabel help or describe a move without reordering the list. Check the agreed plan if the display looks wrong.
+
+### فارسی
+
+- اول دوره، مدرس کمک می‌کنه مسیر دلخواهت رو با هدفت بسنجی. اگه هنوز موضوعی انتخاب نکردی، می‌تونی چند فعالیت کوتاه و بدون نمره رو امتحان کنی. انتخاب نهایی با خودته و می‌تونی از این گفت‌وگو رد بشی.
+- دو میان‌بر اختیاری باقی موندن. `:progress` مراحل انجام‌شده رو از کار مستقل، تمرین با کمک و مهارت‌های سنجیده‌نشده جدا می‌کنه. `:roadmap` آخرین مسیر تأییدشده رو با فصل جاری و فصل‌های موکول‌شده به بعد نشون می‌ده. همهٔ درخواست‌ها رو می‌تونی به زبان عادی هم مطرح کنی.
+- ابزار محلی و فهرست‌های تازه‌شدهٔ Obsidian وضعیت مسیر رو نشون می‌دن. در آزمون مستقل جزئیات راهنما پنهان می‌مونن. برای صفحه‌خوان هم می‌تونی متن ساده بخوای. پرونده‌های پروتکل ۰٫۴ به تبدیل نیاز ندارن.
+- در هر ۱۲ زبان راهنما، دو نمودار نشون می‌دن چطور از اولین گفت‌وگو به طرح دوره می‌رسی و چطور هدف‌های متفاوت به سه پروژهٔ پایتون می‌رسن. هر نمودار فونت متناسب با زبان و چیدمان مخصوص گوشی داره. [مسیرها رو با انیمیشن ببین](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#paths).
+- در [آزمون‌های ساختگی](tests/course_views.json) بعضی مدل‌ها گاهی نماد کمک یا ترتیب فصل‌ها رو اشتباه نشون دادن. اگه نمایش با برنامه فرق داشت، ملاک همون برنامه‌ایه که تأیید کردی.
+
 ## v0.7.1 · 2026-12-26 · Documentation parity
 
 ### English

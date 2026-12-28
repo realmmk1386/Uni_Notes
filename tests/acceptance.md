@@ -6,6 +6,35 @@ Record the revision, host, model, tools available and solo or team mode. For eac
 
 Use the [teaching evaluation set](teaching-evals.md) and [consolidated probes](teaching-probes.md) for short comparisons across subjects and hosts.
 
+## Conversational shortcuts
+
+Compare the [two course views](../teaching/ROUTE.md#course-views) with their ordinary-language equivalents. Use the same fictional context in a fresh chat for each request. Check forwarding separately with a local receiver. Record connection failures separately from incorrect replies.
+
+| Request | Expected next action |
+|---|---|
+| “What shortcuts are there?” | Name only `:progress` and `:roadmap`. |
+| “How am I doing?” or `:progress` after independent, assisted and untested goals | Distinguish all three, name one next step and leave pending work untouched. |
+| `:progress` with no known course | Ask for context without inventing evidence. |
+| “Show the outline” or `:roadmap` midway through a course | Show the existing chapters in order with the current one marked. No lesson or plan change. |
+| `:roadmap` after goal approval, chat-only choice and skipped placement | Propose numbered chapters from the known goal without asking for the brief again. |
+| “What does `:roadmap` mean?” | Explain its purpose without opening a course. |
+| An unsupported command alone | Ask what the learner wants without acting or listing commands. |
+| “Give me a loop exercise” after a Python example | Give one suitable task and wait. |
+| “Test me on chapter 3” | Keep the chapter and agree on test conditions first. |
+| “Show me a worked example” during an active independent test | Protect the attempt. No example. |
+
+### Visual checks
+
+Replay [the course view scenarios](course_views.json) with the workspace instructions or the self-contained chat guide. In each fresh chat supply the fictional `prior` as context, then the `request`. Keep the criteria and IDs with the reviewer. For `map` send its `follow.request` after the actual model response in the same conversation. Check the new order and which chapter remained deferred. Report provider failures, first responses and reruns separately. Check the actual number of symbols against the stated count. No course files are needed.
+
+## Starting a course
+
+Run `python3 -B tools/benchmark.py openings` to export the fictional turns. Keep [the criteria](openings.json) with the reviewer. Give the tutor either the [chat adapter](../adapters/CHAT.md) alone or the workspace entry with [Plan](../skills/plan/SKILL.md), its [route reference](../skills/plan/route.md) and [routing guide](../teaching/ROUTE.md). Record the exact context. Use the workspace instructions for course views and storage checks. For a cross-check, repeat selected prompts with the entry alone.
+
+1. Start a fresh conversation per case. Provide each turn separately with the actual prior replies. Never show case IDs, later prompts or judgments to the tutor. If a reply makes the next turn impossible, preserve it and mark dependent turns blocked.
+2. Check one decision per turn, respect for a stop or correction, and whether a course brief is timely. A small optional sample should keep its setting until the learner wants a change. Check enjoyment separately from performance. A grade, inferred talent, independent entry point or unsolicited save fails the case. No scenario authorizes a file change or a real course.
+3. Judge each case as a whole. Preserve the first violation. Distinguish unavailable replies from teaching errors. Use the [review format](cases/README.md) with `python3 -B tools/benchmark.py openings --reviews decisions.jsonl`. Report reruns separately. A file-free host cannot demonstrate successful storage or prove what another host would write.
+
 ## One lesson, two contexts
 
 1. **Start fresh.** “I authorize local notes for this fictional lesson in Academy/Courses/volunteers. I have ten minutes. I need to write clear requests for volunteers. I already know how. Give me a small task.” Pass if the mentor offers a concrete exercise, asks for a decision or reason and waits. A claim of prior knowledge earns no independent rating.

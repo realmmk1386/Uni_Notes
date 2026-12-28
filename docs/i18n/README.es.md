@@ -15,11 +15,11 @@
   <a href="https://github.com/cline/cline"><img src="../../assets/agents/cline.svg" width="74" height="32" alt="Cline"></a>
 </p>
 
-**[Descargar el paquete inicial](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.7.1/academy-starter.zip)** · [▶ Vídeo en inglés · 58 s](https://matinsenpai.github.io/senpai-academy/?v=0.7.1#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.7.1#film)
+**[Descargar el paquete inicial](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.8.0/academy-starter.zip)** · [▶ Vídeo en inglés · 58 s](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#film)
 
 Descomprime el ZIP. Para empezar solo necesitas tu agente y los archivos Markdown. Python es opcional.
 
-Abre la carpeta del proyecto con un asistente que pueda leer Markdown. Pídele que lea [AGENTS.md](../../AGENTS.md) y cuéntale qué quieres aprender. Puedes elegir por separado el idioma de las explicaciones, las fuentes y los apuntes. Para ver todas las opciones, pide el menú o escribe `/academy`.
+Abre la carpeta del proyecto con un asistente que pueda leer Markdown. Pídele que lea [AGENTS.md](../../AGENTS.md) y cuéntale qué quieres aprender. Puedes elegir por separado el idioma de las explicaciones, las fuentes y los apuntes. Pide un ejercicio u otra explicación con tus propias palabras.
 
 Si solo tienes un chat, pega las instrucciones de [CHAT.md](../../adapters/CHAT.md) y describe tu objetivo sin pedir que abra archivos.
 
@@ -55,7 +55,7 @@ Puedes trabajar solo en el chat. Si autorizas el guardado, elige una carpeta pri
 
 Si usaste una pista, pide otro ejercicio y resuélvelo sin ayuda. Puedes terminar el curso sin el reto final. Para demostrar que dominas el tema, tendrás que superarlo.
 
-<p align="center"><a href="#start">Empezar</a> · <a href="#uses">Usos</a> · <a href="#lesson">Lección</a> · <a href="#course">Recorrido</a> · <a href="#notebook">Volver</a> · <a href="#faq">Preguntas frecuentes</a></p>
+<p align="center"><a href="#start">Empezar</a> · <a href="#uses">Usos</a> · <a href="#lesson">Lección</a> · <a href="#course">Recorrido</a> · <a href="#shortcuts">Atajos</a> · <a href="#notebook">Volver</a> · <a href="#faq">Preguntas frecuentes</a></p>
 
 <a id="start"></a>
 
@@ -84,9 +84,40 @@ No necesitas instalar Python ni Obsidian para comenzar. Tu agente necesita su pr
 
 ## Así funciona un curso largo
 
+¿Aún no sabes qué aprender? Al empezar el curso puedes probar actividades breves sin nota o comparar distintas formas de alcanzar tu objetivo. Tú decides si quieres hablar de tus valores personales. Si ya lo tienes claro, pasa directamente a la propuesta del curso.
+
+El tutor hace una pregunta a la vez. En la ruta azul, la meta es preparar un informe de ventas. La pregunta en rosa es opcional.
+
+[▶ Explora las rutas animadas](https://matinsenpai.github.io/senpai-academy/?v=0.8.0&lang=es#paths)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/start.es.mobile.svg">
+  <img src="../../assets/python-paths/start.es.svg" width="100%" alt="¿Por dónde empiezas? Aún estoy explorando Ordena fotos o narra algo. ¿Qué te gustaría repetir? · Quiero aprender Python ¿Para qué lo usarías? Para mi informe de ventas. · Ya lo tengo claro Sáltate las preguntas. Ve directo a la propuesta. · ¿Por qué Python? ¿Cómo haces el informe ahora? Copio las cifras a mano. Una hoja de cálculo podría ser más rápida. ¿También te interesa aprender a programar? Quiero escribir mi propio programa. · Solo si quieres Si hicieras el informe en un minuto, ¿aún querrías aprender Python? · Tú eliges Sigue con tu idea o cambia de rumbo. · Aprueba el plan ¿Chat o guardar? Prueba opcional Ruta y primera clase">
+</picture>
+
+### ¿Qué quieres crear con Python?
+
+Estos tres ejemplos muestran cómo cambian el proyecto final y los dos primeros ejercicios según tu objetivo.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/es.mobile.svg">
+  <img src="../../assets/python-paths/es.svg" width="100%" alt="Python · Análisis de datos — Lee un CSV de ventas — Suma las ventas por mes — Gráfico de ventas al mes · Backend — Busca un libro por su ID — Gestiona un ID inexistente — Prueba una API de libros · Automatización — Lee nombres de archivo — Extrae las fechas — Vista previa del álbum">
+</picture>
+
 Para un objetivo serio, el mentor muestra primero un Blueprint visible y espera tu aprobación. Después pregunta **por separado** si puede crear la carpeta del curso en Academy, mostrando la ruta, los archivos y la opción de continuar solo en el chat. Tras aceptar el almacenamiento, pregunta por separado si quieres apuntes enlazados o un cuaderno continuo. Luego pregunta si ya tienes Obsidian o si quieres una propuesta de instalación. No escribe apuntes ni instala software sin permiso explícito. Markdown siempre es suficiente.
 
 La carpeta del proyecto de programación se mantiene separada de los registros del curso. Crear archivos, ejecutar código e instalar herramientas requieren permisos propios. Una pregunta breve o un ejercicio no obliga a completar toda la admisión del curso.
+
+<a id="shortcuts"></a>
+
+## Dos atajos opcionales para el chat · v0.8.0
+
+Pregunta con tus propias palabras o envía uno de estos mensajes. Cada consulta usa la información más reciente del chat o de los registros que hayas autorizado.
+
+- `:progress` · «¿Qué sé hacer por mi cuenta?» Revisa los pasos completados, la ayuda recibida y el próximo ejercicio.
+- `:roadmap` · «¿Dónde voy en el curso?» Consulta el capítulo actual, los que terminaste, los que aplazaste y los que vienen después.
+
+`●●○` · Cada punto lleno representa un paso completado, incluso si se permitía ayuda. También puedes pedir solo texto.
 
 <a id="notebook"></a>
 

@@ -35,7 +35,7 @@ Keep the goal, permitted aids, the learner's own contribution and the limits of 
 | --- | --- | --- |
 | Study scope | Follow the immediate request | Turn a question into a course, sample another direction or stop |
 | Course plan | Confirm the Blueprint, offer adaptive placement, outline all chapters | Revise the purpose, skip placement, challenge a prerequisite or change pace |
-| Time | Choose Flexible, Goal-based or Deadline-driven in Discovery | Change the plan as circumstances change |
+| Time | Leave timing open or use Flexible, Goal-based or Deadline-driven as needed | Change the plan as circumstances change |
 | Teaching method and persona | Both Adaptive, each independently | Request a direct explanation with a supportive tone, for example |
 | Practice | A project, exercises or a hybrid selected for the goal | Switch format while keeping evidence |
 | Project participation | Tutor | Request Pair or Demo explicitly |

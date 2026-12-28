@@ -7,7 +7,7 @@ I want to make a workshop poster people can scan on a phone. I know how to chang
 ## Milestones
 
 - [x] Group a date and time so they read as a unit.
-- [ ] Rebuild the design for a narrow screen.
+- [ ] Rebuild the design for a narrow screen. <!-- current -->
 - [ ] Ask a new reader what they saw first and revise the layout.
 
 ## Teaching plan

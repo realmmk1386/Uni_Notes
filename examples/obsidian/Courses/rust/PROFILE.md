@@ -7,7 +7,7 @@ I want to read the title of a note, count its bytes and still use the original t
 ## Milestones
 
 - [x] Pass a borrowed title to a helper with guidance.
-- [ ] Explain which value owns the text after the call.
+- [ ] Explain which value owns the text after the call. <!-- current -->
 - [ ] Write a second read-only helper independently.
 
 ## Teaching plan

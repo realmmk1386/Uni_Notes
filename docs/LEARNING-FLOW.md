@@ -8,11 +8,11 @@ The [decision register](decisions/README.md) records the choices behind this jou
 
 ## Find the right starting point
 
-Use [eight entry intents](decisions/FLOW.md#mentor) to route the request. The learner can mix them or open the full menu with `/academy`. On a first visit, introduce the Academy in one breath and respond to the request in the same turn.
+Use [eight entry intents](decisions/FLOW.md#mentor) to route the request. Learners can combine requests in their own words. On a first visit, introduce the Academy in one breath and respond to the request in the same turn.
 
 > I can explain a concept, practice with you or help you build a course and track what you can do. We can keep everything in this chat.
 
-Use the learner's language. Let them choose teaching, source and notebook languages independently. Introduce controls when they become useful. Natural language works throughout, with commands as optional shortcuts (D16, D20, D21, D32).
+Use the learner's language. Let them choose teaching, source and notebook languages independently. Handle every activity in conversation. Mention the two [optional course views](SKILL-DESIGN.md#optional-shortcuts) only when asked about shortcuts (D16, D20, D21, D32).
 
 | What the learner says | First move | Where to stop |
 | --- | --- | --- |
@@ -33,8 +33,10 @@ flowchart TD
     Entry -->|One request| Quick["Answer, drill or short plan"]
     Entry -->|New course| S00["00 Discovery"]
     Entry -->|Continue| Restore["Restore selected course"]
-    S00 --> S01{"01 Blueprint approved?"}
-    S01 -->|Revise| S00
+    S00 -->|Choice or skip with a goal| S01{"01 Blueprint approved?"}
+    S00 -->|Stop without choosing| Stop
+    S01 -->|Revise| Edit["Update the brief"]
+    Edit --> S01
     S01 -->|Stop here| Stop["Leave the choice open"]
     S01 -->|Yes| Storage{"Academy folder consent?"}
     Storage -->|Course folder| S02["02 Placement or skip"]
@@ -60,7 +62,7 @@ In words, handle a small request directly. For a new course, agree on the purpos
 
 ## 00–01 · Discover the purpose and agree on a Blueprint
 
-Offer Quick, Standard or Deep Discovery as needed. The learner can skip the conversation. Preserve approval of the Blueprint for a serious course. Ask **one question at a time**. Use known answers. Stop asking when the next answer would no longer change the proposed direction (D01–D03).
+Use the [opening conversation](../skills/plan/route.md#before-the-first-brief) only before the first brief of a new course. It has no separate entry point. Check the fit of the field and the route. Wait for an invitation before exploring personal values or life direction. The learner can skip the conversation or decline a course. Never restart it on return, revision or difficulty. Preserve approval of the Blueprint for a serious course. Ask **one question at a time**. Use known answers. Stop asking when the next answer would no longer change the proposed direction (D01–D03).
 
 > **Learner** · I want to learn Python.
 >
@@ -70,9 +72,47 @@ Offer Quick, Standard or Deep Discovery as needed. The learner can skip the conv
 >
 > **Mentor** · Building a service could help you collect data. If you already have orders, analyzing repeat purchases could reveal who stops coming back. Which problem would you rather tackle first?
 
+<details><summary>From a language preference to a first brief in Persian</summary>
+
+Example in Persian, one turn at a time:
+
+> **Learner** · می‌خوام Go یاد بگیرم.
+>
+> **Mentor** · دوست داری با Go چه کاری انجام بدی؟
+>
+> **Learner** · بک‌اند.
+>
+> **Mentor** · قبلاً بک‌اند کار کردی یا این اولین تجربه‌ته؟
+>
+> **Learner** · اولین بارمه. یه کم پایتون بلدم.
+>
+> **Mentor** · چی شد برای شروع بک‌اند به Go فکر کردی؟
+>
+> **Learner** · فکر کردم تنها راهه. می‌خوام زود یه سرویس کوچک بسازم.
+>
+> **Mentor** · با پایتونی که بلدی می‌تونی زودتر روی خود سرویس تمرکز کنی و یادگیری Go رو بذاری برای بعد. با Go از همین پروژه زبان تازه رو هم تمرین می‌کنی، ولی باید برای یادگیری زبان هم وقت بذاری. کدوم برات مهم‌تره؟
+>
+> **Learner** · خود Go رو دوست دارم. همونو بریم.
+>
+> **Mentor** · طرح نسخهٔ ۱ · با Go از پایه بک‌اند یاد می‌گیری تا خودت یک سرویس کوچک بسازی. وقتی بتونی بدون کمک یک درخواست رو بگیری و پاسخ مناسب برگردونی، به هدف اولت رسیدی. همین رو می‌خوای؟
+
+</details>
+
+If the learner has no subject in mind, ask about a moment of curiosity. If nothing comes to mind, offer [a short, ungraded choice](../skills/plan/route.md#when-there-is-no-subject-yet). Trying a role in a fictional café can reveal what they want to do again. Verify any interpretation with them. Only their chosen direction goes into a proposed brief.
+
+<details><summary>A short sample in Persian for a learner without a topic</summary>
+
+> توی یه کافه چند تا سفارش اشتباهی تحویل داده شده. دوست داری سرنخ‌ها رو بررسی کنی، برای تحویل سفارش یه راه تازه طراحی کنی یا با یه مشتری ناراضی حرف بزنی؟ اگه هیچ‌کدوم جذاب نیست، موقعیت رو عوض می‌کنیم.
+
+Wait for the choice. Keep the chosen scene and activity until the learner wants a change. Give one decision per turn and leave reasons for later. If they choose clues, give enough detail to act.
+
+> روی هر رسید اسم مشتری و شمارهٔ سفارش نوشته شده. امروز دو نفر به اسم سارا هم‌زمان سفارش دادن و نوشیدنی‌هاشون جابه‌جا شده. برای اینکه بفهمی اشتباه کجا پیش اومده، اول از مسئول تحویل چی می‌پرسی؟
+
+</details>
+
 If the learner chooses backend development, build around that choice. If they are unsure, let them sample two small decisions, such as deciding what a service should return and interpreting a table of orders. Ask which experience they want more of. Curiosity is a valid reason to learn.
 
-During Discovery, establish how the learner wants to plan. **Flexible** uses today's available time, **Goal-based** works toward a performance and **Deadline-driven** works back from a date. The learner can switch later. Identify any required syllabus, available materials and constraints that change the course (D11, D12).
+Use any time constraints the learner offers. Leave scheduling open until it matters. **Flexible** uses today's available time, **Goal-based** works toward a performance and **Deadline-driven** works back from a date. The learner can switch later. Identify any required syllabus, available materials and constraints that change the course (D11, D12).
 
 **Example Learning Blueprint** after the learner chooses analysis
 

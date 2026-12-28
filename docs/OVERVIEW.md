@@ -6,7 +6,7 @@
 
 ## Mentor
 
-The Mentor listens, restores any relevant unfinished work and checks permissions. Learners can speak naturally, open the full menu with `/academy` or ask for a specialist. Only the Mentor writes authorized records. Chat alone is enough.
+The Mentor listens, restores any relevant unfinished work and checks permissions. Learners can ask for anything in their own words, including help from a specialist. Two optional [shortcuts](SKILL-DESIGN.md#optional-shortcuts) show progress and the course outline. Only the Mentor writes authorized records. Chat alone is enough.
 
 ## Learning Flow
 

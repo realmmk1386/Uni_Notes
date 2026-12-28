@@ -62,9 +62,11 @@ From the checkout these commands create empty 0.4 records under `~/Academy`. Fro
 ## Milestones
 
 - [x] Locate an object and explain the particle (session 2).
-- [ ] Describe an action without a sentence frame.
+- [ ] Describe an action without a sentence frame. <!-- current -->
 - [ ] Confirm a new meeting point in two messages.
 ```
+
+To highlight the active step, put `<!-- current -->` at the end of one unfinished line. Use `<!-- deferred -->` for an item postponed by agreement. When changing the plan, move the marker with its item and remove it when finished. Leave the marker off if unsure. The count bar shows the number of completed steps. The list shows their actual order.
 
 Mark a step complete only after checking its criterion. Edit the **profile** to revise the plan. On refresh the 0.4 overview shows the checklist, count, an expandable Mermaid roadmap for two or more steps, and the latest lesson behind each skill. The checklist stays readable without diagram support. The graph follows list order, so put prerequisites first. During a due or active assessment the overview offers a neutral starting point. The underlying personal notes remain accessible. Keep any answer key out of the active prompt.
 

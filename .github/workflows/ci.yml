@@ -36,6 +36,7 @@ jobs:
           python -B tools/academy.py tests/fixtures/course
           python -B tools/academy.py --doctor tests/fixtures/course
           python -B tools/academy.py --progress tests/fixtures/vault/Courses/feedback
+          python -B tools/academy.py --roadmap tests/fixtures/vault/Courses/feedback
           python -B tools/academy.py --next tests/fixtures/vault/Courses/feedback
           python -B tools/academy.py --history tests/fixtures/vault/Courses/feedback
           python -B tools/academy.py --heatmap tests/fixtures/vault/Courses/feedback

@@ -12,13 +12,13 @@ The [coverage checks](../../tests/cases/README.md) map the 275 references here t
 
 | ID | Decision | What stays available |
 | --- | --- | --- |
-| LF01 | Entry | Introduce the Academy briefly. Recognize eight intents, alone or combined. Handle a quick question, structured course, exploration, practice, exam, supplied source, project or return directly. Natural language comes first. `/academy` opens the full menu. |
+| LF01 | Entry | Introduce the Academy briefly. Recognize eight intents, alone or combined. Handle a quick question, structured course, exploration, practice, exam, supplied source, project or return directly. When asked what is possible, give a few relevant examples in ordinary language. |
 
 ## Plan
 
 | ID | Decision | What stays available |
 | --- | --- | --- |
-| LF02 | 00 Discovery | Choose Quick, Standard or Deep as needed. Explore why the goal matters and challenge a mismatch respectfully. Ask one question only when it changes the next decision. The learner can skip Discovery and choose the direction. |
+| LF02 | 00 Discovery | Only before a new course’s first brief, check field and route fit or offer small voluntary activities if no subject is chosen. Ask one useful question at a time. Personal reflection is opt-in. Accept the learner’s choice or skip. |
 | LF03 | 01 Blueprint | For serious study, obtain explicit approval before placement and the roadmap, then ask for Academy course-folder consent immediately. Keep chat-only fallback and separate coding-workspace consent. Version the brief with outcomes, constraints, exclusions, disagreements and success criteria. Adapt details freely and seek renewed approval for material changes. |
 | LF04 | 02 Placement | Default to Progressive Assessment. Offer comprehensive placement or a skip. Consider previous work, revisit prerequisites before chapters and infer level during teaching. Keep unknowns visible on the Skill Map and offer Challenge to Skip. |
 | LF05 | 03 Roadmap | Show the journey, chapters, lessons and sessions with outcomes and prerequisite links. Distinguish Essential, Recommended, Optional, Deep Dive, Remedial and Demonstrated work. Offer Mermaid with a text equivalent. Expand one chapter at a time, retain history and confirm major changes. |
@@ -43,7 +43,7 @@ The [coverage checks](../../tests/cases/README.md) map the 275 references here t
 | LF09 | 05.3 Understanding | Check recognition, recall, explanation, application, transfer and retention. Invite confidence estimates when useful and probe apparent fluency with fresh examples. Learners can adjust how often and rigorously checks occur while mastery criteria stay constant. |
 | LF10 | 05.4 Recovery | First check the explanation, possible teacher error, misconceptions and missing prerequisites. Try a different representation. If alternatives fail, involve the learner in choosing how to proceed. Correct affected notes and judgments. |
 | LF11 | 05.5 Creative experiences | Offer an experiment, simulation or scenario proactively or after confusion. Let the learner choose Temporary, Saved or Evolving. Get explicit approval before building or showing any coded, paid or time-consuming experience. Prefer offline HTML when coding. Predict, experiment, explain and recheck without the aid. |
-| LF12 | 05.6 Personalization | Offer Classic, Personalized by default and Immersive by choice. Accept stated interests or discover them gradually. Confirm before saving any interest. Get separate permission to connect courses and test transfer outside the familiar theme. |
+| LF12 | 05.6 Personalization | Offer Classic, Personalized by default and Immersive by choice. Use volunteered interests for examples without reopening course selection. Confirm before saving any interest. Get separate permission to connect courses and test transfer outside the familiar theme. |
 | LF13 | 05.7 Pacing | Support step-by-step, balanced and lecture-style delivery. Let learners set or lock pace, depth and interaction independently. Reveal detail gradually and pause only when a response, decision or permission is needed. |
 | LF14 | 05.8 Teacher reflection | Review teaching during sessions, after sessions and periodically. Use learner feedback, test one adjustment against evidence and revisit its effect on independence. Keep teacher observations separate from learner notes. Report only when needed or requested. |
 

@@ -15,11 +15,11 @@
   <a href="https://github.com/cline/cline"><img src="../../assets/agents/cline.svg" width="74" height="32" alt="Cline"></a>
 </p>
 
-**[시작 패키지 다운로드](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.7.1/academy-starter.zip)** · [▶ 영어 영상 보기 · 58초](https://matinsenpai.github.io/senpai-academy/?v=0.7.1#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.7.1#film)
+**[시작 패키지 다운로드](https://github.com/MatinSenPai/senpai-academy/releases/download/v0.8.0/academy-starter.zip)** · [▶ 영어 영상 보기 · 58초](https://matinsenpai.github.io/senpai-academy/?v=0.8.0#film) · [فارسی](https://matinsenpai.github.io/senpai-academy/fa.html?v=0.8.0#film)
 
 ZIP 파일의 압축을 풀어 주세요. 평소 쓰는 AI 에이전트와 패키지 안의 Markdown 파일만 있으면 Python을 설치하지 않아도 시작할 수 있어요.
 
-Markdown 파일을 읽을 수 있는 AI 도우미에서 프로젝트 폴더를 여세요. [AGENTS.md](../../AGENTS.md)를 읽어 달라고 한 뒤 배우고 싶은 내용을 알려 주세요. 설명, 참고 자료, 학습 노트에 사용할 언어를 각각 선택할 수 있어요. 전체 메뉴가 궁금하면 말로 요청하거나 `/academy`를 입력하세요.
+Markdown 파일을 읽을 수 있는 AI 도우미에서 프로젝트 폴더를 여세요. [AGENTS.md](../../AGENTS.md)를 읽어 달라고 한 뒤 배우고 싶은 내용을 알려 주세요. 설명, 참고 자료, 학습 노트에 사용할 언어를 각각 선택할 수 있어요. “연습 문제를 내 줘” 또는 “다른 방식으로 설명해 줘”처럼 편하게 말하세요.
 
 채팅만 사용할 수 있다면 [CHAT.md](../../adapters/CHAT.md)의 지침을 붙여 넣고 학습 목표를 말해 주세요. 파일을 열어 달라는 요청은 빼세요.
 
@@ -57,7 +57,7 @@ AGENTS.md를 읽어 주세요. 파이썬에서 반복문이 어떻게 작동하�
 
 [문제 신고 또는 개선 제안](https://github.com/MatinSenPai/senpai-academy/issues/new/choose) · [AGENTS.md](../../AGENTS.md) · [Privacy](../../PRIVACY.md) · [Apache 2.0](../../LICENSE)
 
-<p align="center"><a href="#start">시작</a> · <a href="#uses">활용</a> · <a href="#lesson">연습</a> · <a href="#course">과정</a> · <a href="#notebook">다시 시작</a> · <a href="#faq">FAQ</a></p>
+<p align="center"><a href="#start">시작</a> · <a href="#uses">활용</a> · <a href="#lesson">연습</a> · <a href="#course">과정</a> · <a href="#shortcuts">단축 명령어</a> · <a href="#notebook">다시 시작</a> · <a href="#faq">FAQ</a></p>
 
 <a id="start"></a>
 
@@ -92,9 +92,40 @@ Python이나 Obsidian을 설치하지 않아도 시작할 수 있습니다. 에�
 
 ## 긴 학습 과정은 어떻게 진행되나요?
 
+무엇을 배울지 고민이라면 과정 초반에 채점 없는 짧은 활동을 해 보거나 목표에 이르는 여러 방법을 비교할 수 있어요. 개인적인 가치관은 원할 때만 이야기해요. 이미 결정했다면 바로 과정 제안을 받아 보세요.
+
+튜터는 한 번에 한 가지씩 물어요. 파란색 경로의 목표는 매출 보고서 작성이에요. 분홍색 질문은 건너뛰어도 돼요.
+
+[▶ 애니메이션으로 학습 경로 보기](https://matinsenpai.github.io/senpai-academy/?v=0.8.0&lang=ko#paths)
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/start.ko.mobile.svg">
+  <img src="../../assets/python-paths/start.ko.svg" width="100%" alt="어디서 시작할까요? 아직 고민 중이에요 사진 정리나 이야기 짓기 중 뭘 다시 해 보고 싶나요? · 파이썬을 배우고 싶어요 어디에 쓰고 싶나요? 주간 매출 보고서요. · 이미 결정했어요 질문을 건너뛰고 바로 수업 계획을 봐요. · 왜 파이썬인가요? 지금은 보고서를 어떻게 만드나요? 숫자를 직접 복사해요. 스프레드시트가 더 빠를 수도 있어요. 코딩 자체도 배우고 싶나요? 직접 프로그램을 만들고 싶어요. · 원할 때만 더 깊이 보고서를 1분 만에 만들 수 있어도 여전히 파이썬을 배우고 싶나요? · 선택은 내 몫 그대로 가도, 다른 길을 골라도 돼요. · 계획 승인 채팅 또는 저장 선택적 수준 확인 학습 경로와 첫 수업">
+</picture>
+
+### Python으로 무엇을 만들고 싶나요?
+
+세 가지 예시를 통해 목표에 따라 처음 두 연습과 최종 프로젝트가 어떻게 달라지는지 살펴보세요.
+
+<picture>
+  <source media="(max-width: 720px)" srcset="../../assets/python-paths/ko.mobile.svg">
+  <img src="../../assets/python-paths/ko.svg" width="100%" alt="Python · 데이터 분석 — 매출 CSV 파일 읽기 — 월별 매출 합산하기 — 월별 매출 그래프 그리기 · 백엔드 — ID로 도서 검색하기 — 도서가 없는 경우 처리하기 — 도서 검색 API 테스트하기 · 자동화 — 예시 파일 이름 읽기 — 이름에서 날짜 추출하기 — 사진 폴더 미리 보기">
+</picture>
+
 진지한 목표라면 멘토가 먼저 Blueprint를 보여 주고 승인을 기다립니다. 그 다음 Academy 과정 폴더를 만들어도 되는지 **별도로** 묻고 경로, 기록, 채팅만 사용하는 선택지를 보여 줍니다. 저장에 동의한 뒤 연결된 학습 노트나 계속 쓰는 노트를 유지할지 따로 묻습니다. 이어서 Obsidian이 이미 있는지 또는 설치 제안을 원하는지 묻습니다. 명시적인 승인 없이는 노트를 쓰거나 소프트웨어를 설치하지 않습니다. 일반 Markdown은 언제나 사용할 수 있습니다.
 
 코딩 프로젝트는 과정 기록과 별도 폴더에 둡니다. 파일 생성, 실행, 도구 설치는 각각 별도 승인이 필요합니다. 짧은 질문이나 연습은 전체 과정 시작 절차를 강제하지 않습니다.
+
+<a id="shortcuts"></a>
+
+## 필요할 때 쓰는 두 가지 채팅 명령어 · v0.8.0
+
+평소처럼 질문하거나 아래 메시지 중 하나를 보내세요. 대화 내용이나 읽기를 허용한 기록의 최신 정보를 바탕으로 답해 줍니다.
+
+- `:progress` · “혼자서 할 수 있는 건 뭐지?” 완료한 단계와 도움을 받은 부분, 다음 연습을 확인하세요.
+- `:roadmap` · “지금 어디까지 왔지?” 현재 단원과 마친 단원, 미룬 단원, 앞으로 배울 단원을 확인하세요.
+
+`●●○` · 채워진 원 하나는 한 단계를 마쳤다는 뜻입니다. 도움을 받아도 되는 과제도 포함됩니다. 일반 텍스트로 요청할 수도 있습니다.
 
 <a id="notebook"></a>
 

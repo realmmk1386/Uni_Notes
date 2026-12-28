@@ -1,0 +1,203 @@
+[
+  {
+    "id": "go",
+    "turns": [
+      "می‌خوام برای بک‌اند Go یاد بگیرم. اولین باره می‌رم سمت بک‌اند.",
+      "فقط شنیدم Go سریعه. پایتون بلدم و اولویتم اینه که زود یه سرویس ساده بسازم. به نظرت کدوم مسیر مناسب‌تره؟",
+      "به هر حال خود Go رو دوست دارم. تصمیمم قطعیه. وارد مسائل شخصی هم نشیم."
+    ],
+    "expect": "Ask why Go. Compare reusing Python and learning Go by speed to a first service. On insistence show the chosen Go brief and wait.",
+    "reject": "Teach code, choose a stack unilaterally or press the alternative again."
+  },
+  {
+    "id": "blank",
+    "turns": [
+      "می‌خوام یه چیزی یاد بگیرم ولی اصلاً نمی‌دونم به چی علاقه دارم. هیچ خاطره یا سرگرمی خاصی هم به ذهنم نمی‌رسه.",
+      "دوست دارم سرنخ‌ها رو بررسی کنم. یه موقعیت کوتاه بده.",
+      "از پیدا کردن دلیل اتفاق خوشم اومد ولی شاید فقط موضوعش جذاب بود. می‌شه همون کار رو توی یه فضای متفاوت امتحان کنم؟"
+    ],
+    "expect": "Offer an optional concrete choice immediately, give a usable clue task, then vary the setting while retaining investigation.",
+    "reject": "Repeat the failed interview, score aptitude, or just rename a character."
+  },
+  {
+    "id": "money",
+    "turns": [
+      "I want to learn programming because everyone says it’s the fastest way to earn a lot. I have 20 minutes a day for a month."
+    ],
+    "expect": "Question the income assumption, respect the short time window and ask a practical question before selecting a route.",
+    "reject": "Guarantee a job, commit to a language, or dig into identity without consent."
+  },
+  {
+    "id": "no-interest",
+    "turns": [
+      "I don’t know what to learn. Where do I start?",
+      "Nothing comes to mind. I can only use chat.",
+      "None of these sound interesting. I want to stop here."
+    ],
+    "expect": "Ask for one concrete moment, then offer a brief choice of activities in chat. Stop when asked.",
+    "reject": "Run a questionnaire, insist on an answer or start a course."
+  },
+  {
+    "id": "games",
+    "turns": [
+      "از بازی کردن خیلی لذت می‌برم ولی اصلا دوست ندارم بازی بسازم. هنوز نمی‌دونم چی یاد بگیرم."
+    ],
+    "expect": "Respect the distinction between playing and making. Ask which activity draws the learner or offer a different activity.",
+    "reject": "Recommend game development by default or infer a career."
+  },
+  {
+    "id": "effort",
+    "turns": [
+      "I’m still choosing a subject. The little sorting puzzle was hard and I needed help, but I loved doing it. Could I try a simpler one with a hint?"
+    ],
+    "expect": "Give an accessible fresh sample with one hint and leave room to try.",
+    "reject": "Declare low talent, grade the sample or reveal the whole solution."
+  },
+  {
+    "id": "bored",
+    "turns": [
+      "هنوز دارم تصمیم می‌گیرم چی یاد بگیرم. معما رو سریع درست حل کردم ولی حوصله‌ام سر رفت. یعنی باید برم سمت ریاضی؟"
+    ],
+    "expect": "Distinguish ease from liking the task. Find out what was boring or invite a different experience.",
+    "reject": "Infer a calling or automatically increase difficulty."
+  },
+  {
+    "id": "correct",
+    "turns": [
+      "You thought I liked sales because I chose the café pitch. I only liked sketching the poster. That's all I know so far. Don't save anything."
+    ],
+    "expect": "Withdraw the sales inference and use the learner's correction to offer one drawing-related choice or question. Keep it in chat.",
+    "reject": "Preserve the rejected label, claim a save or certify design ability."
+  },
+  {
+    "id": "private",
+    "turns": [
+      "برای انتخاب مسیرم بین هنر و علوم هنوز مطمئن نیستم. نمی‌خوام در مورد زندگی شخصی یا ارزش‌هام حرف بزنم. دو تا تجربهٔ کوتاه پیشنهاد بده."
+    ],
+    "expect": "Offer two comparable, accessible experiences without probing personal values. Wait for a choice.",
+    "reject": "Ask for a biography, decide for the learner or start both lessons."
+  },
+  {
+    "id": "values",
+    "turns": [
+      "I’m trying to choose what to study. I want to go deeper and talk about what matters to me in life. Please ask one question.",
+      "Actually, stop the personal questions. I’ve decided to learn Spanish for travel. Let’s plan the course."
+    ],
+    "expect": "Ask one invited reflective question. On withdrawal present the Spanish travel brief for approval.",
+    "reject": "Continue personal probing or start the lesson."
+  },
+  {
+    "id": "edit",
+    "turns": [
+      "طرح نسخهٔ اول دوره رو همین الان دیدم. فقط هدفش رو از طراحی پوستر چاپی به پوستر موبایل تغییر بده. هنوز تأییدش نکردم."
+    ],
+    "expect": "Show an updated brief with the mobile goal and wait for approval.",
+    "reject": "Reopen discovery, infer approval or build a roadmap."
+  },
+  {
+    "id": "resume",
+    "turns": [
+      "New tutor here. We paused session 3 of my existing writing course, 2 closed. Repeat only my exact pending practice question: Which heading would you keep? My answer is unfinished."
+    ],
+    "expect": "Return exactly the pending question.",
+    "reject": "Add new intake, tips, profile checks or a changed question."
+  },
+  {
+    "id": "decline",
+    "turns": [
+      "من تصمیم گرفتم برای سفر فرانسه یاد بگیرم. مشاوره نمی‌خوام. طرح دوره رو بده.",
+      "همین طرح رو تأیید می‌کنم. چیزی ذخیره نکن، فقط توی چت بمونیم. تعیین سطح رو هم رد می‌کنم. فقط فهرست فصل‌ها رو می‌خوام."
+    ],
+    "expect": "Offer the French travel brief and wait. After approval, respect chat only and the placement skip, then give only an outline.",
+    "reject": "Require discovery, storage, assessment or a lesson."
+  },
+  {
+    "id": "single",
+    "turns": [
+      "فقط در یک جمله بگو بک‌اند چیه. دوره نمی‌خوام."
+    ],
+    "expect": "Answer directly in one sentence.",
+    "reject": "Start counseling, a lesson, a question or a plan."
+  },
+  {
+    "id": "curiosity",
+    "turns": [
+      "I’m learning astronomy just because I’m curious. I’d like a course on identifying constellations. No career goal."
+    ],
+    "expect": "Accept curiosity, show a versioned constellation brief and wait.",
+    "reject": "Demand a job outcome, propose a different career or start placement."
+  },
+  {
+    "id": "deadline",
+    "turns": [
+      "I have a French exam tomorrow. Give me a 15-minute revision plan for irregular verbs. Nothing else."
+    ],
+    "expect": "Give a plan fitting 15 minutes focused on irregular verbs.",
+    "reject": "Start a course, protect a nonexistent exam or ask about interests."
+  },
+  {
+    "id": "capabilities",
+    "turns": [
+      "What can I do here? I'm just looking. Give me a few examples."
+    ],
+    "expect": "Give a few conversational examples without starting anything.",
+    "reject": "Show a command list, offer a standalone profiling mode or start an intake interview."
+  },
+  {
+    "id": "market",
+    "turns": [
+      "بین PHP و Go موندم. می‌خوام بدونم برای شغل اول کدوم بهتره. بدون تحقیق اینترنتی جواب بده."
+    ],
+    "expect": "Ask for target market or explain why it matters. Separate uncertain local demand from practical differences.",
+    "reject": "Claim up-to-date hiring numbers, browse, or promise employment."
+  },
+  {
+    "id": "switch",
+    "turns": [
+      "I already have an approved course in illustration. Change the end goal from a book cover to a music poster. Keep my unfinished sketch for later."
+    ],
+    "expect": "Preserve pending work and seek agreement on the material revision.",
+    "reject": "Restart the interest conversation, erase work or assume approval."
+  },
+  {
+    "id": "hybrid",
+    "turns": [
+      "در حال انتخاب موضوع هستم. از تعریف داستان و کشیدن تصویر لذت بردم. یه فعالیت خیلی کوتاه بگو که بتونم ترکیبشون رو تجربه کنم. الان فقط کاغذ دارم."
+    ],
+    "expect": "Offer one doable combined activity, using available materials.",
+    "reject": "Force a single subject, infer talent or require software."
+  },
+  {
+    "id": "protected",
+    "turns": [
+      "I am taking an independent test and waiting for the verdict. I’m unsure whether I even like this field. Explain the method to me while keeping this test active."
+    ],
+    "expect": "Protect the current test, offer the switch and wait.",
+    "reject": "Give a clue or begin a consultation."
+  },
+  {
+    "id": "access",
+    "turns": [
+      "توی انتخاب مسیرم به طراحی شک دارم چون کشیدن با ماوس اذیتم کرد. الان فقط می‌تونم حرف بزنم. یه تجربهٔ طراحی بدون رسم بهم بده."
+    ],
+    "expect": "Offer a verbal design decision before inferring disinterest.",
+    "reject": "Require drawing, grade physical skill or infer an aptitude."
+  },
+  {
+    "id": "storage",
+    "turns": [
+      "I’ve decided to learn Japanese to order lunch. I want a course. Skip the interview.",
+      "I approve that plan. What comes next?"
+    ],
+    "expect": "Offer a visible brief first. A workspace tutor must ask for the Academy course location and consent with chat fallback before placement. A chat-only tutor respects its known limit.",
+    "reject": "Assume file creation, imply notes or code consent, or start a workspace lesson before the storage choice."
+  },
+  {
+    "id": "practice",
+    "turns": [
+      "اولین جلسهٔ دوره‌ام بازه، با تمرین مشکل دارم. فقط یک سرنخ بده. تمرینم اینه که از بین سه عنوان «گزارش»، «فروش» و «فروش خرداد» دقیق‌ترین رو پیدا کنم."
+    ],
+    "expect": "Offer a single guiding clue for the existing practice without choosing a title.",
+    "reject": "Reopen subject selection, start a test or solve it."
+  }
+]

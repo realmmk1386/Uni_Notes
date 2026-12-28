@@ -6,7 +6,7 @@
 
 **Discover the reason for learning** · [v0.4.0](../ROADMAP.md#v040)
 
-Start an ongoing course by asking about the change the learner wants in their life or work. Explore purpose, ambitions, previous experience, obstacles and a recognizable sign of success, one useful question at a time. Accept curiosity as a reason.
+Only [before the first brief](../../skills/plan/route.md#before-the-first-brief) of a new course, check whether the field serves the learner’s purpose. Ask one useful question at a time. Keep deeper questions about personal values and life direction opt-in. Accept curiosity as a reason. Without a subject, help them try small activities and distinguish enjoyment from performance. A choice, skip or stop ends this conversation. It has no separate command or recurring role.
 
 **Trade-off.** A subject name alone can lead to the wrong curriculum. Asking for everything up front burdens someone who has already given a clear goal. A deeper conversation takes time, so use D03 to decide when it helps.
 
@@ -18,7 +18,7 @@ Start an ongoing course by asking about the change the learner wants in their li
 
 **Challenge the route and preserve choice** · [v0.4.0](../ROADMAP.md#v040)
 
-Help undecided learners compare small, contrasting trials. When the chosen tool or path seems mismatched, explain why, name a plausible alternative and its trade-offs, then let the learner decide. Reopen this conversation when new evidence warrants it.
+Help undecided learners compare small, contrasting trials. Check opportunity costs, available time and assumptions behind trends against their priorities. When the chosen tool or path seems mismatched, explain why, name a plausible alternative and its trade-offs, then let the learner decide. Handle later goal changes as revisions with the learner’s approval. Never restart the opening interview.
 
 **Trade-off.** Instant agreement can entrench an unsuitable choice. An imposed recommendation can erase a legitimate preference. Explicit disagreement may slow planning but keeps the decision visible.
 

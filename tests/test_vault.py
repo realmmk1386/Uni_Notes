@@ -318,6 +318,16 @@ sys.exit(vault.main())
         self.assertIn("Planned · New stall", page)
         self.assertIn("Price questions", page)
         self.assertIn(session, self.targets(overview))
+        profile.write_text(profile.read_text(encoding="utf-8").replace(
+            "(wrong.md)", "(wrong.md) <!-- current -->"), encoding="utf-8")
+        self.cli("check", success=False)
+        self.cli("refresh")
+        updated = overview.read_text(encoding="utf-8")
+        self.assertIn("▶ Current · New stall", updated)
+        self.assertIn("style M2", updated)
+        self.assertIn("●○", updated)
+        self.assertIn("0 updated", self.cli("refresh"))
+        self.assertEqual(ready, checkpoint.read_text(encoding="utf-8"))
         pending = ready.replace("State: ready", "State: paused") + (
             "\n## Unfinished task\n\n- Mode: assessment\n- Aids: None\n"
             "- Task: Ask for fruit.\n- Criterion: Explain the verb.\n"
@@ -327,7 +337,7 @@ sys.exit(vault.main())
         page = overview.read_text(encoding="utf-8")
         self.assertIn("[Resume session 2](NEXT.md)", page)
         self.assertIn(session, self.targets(overview))
-        for cue in ("mermaid", "Market visit", "New stall", "Price questions", "single item",
+        for cue in ("mermaid", "●○", "▶ Current", "Market visit", "New stall", "Price questions", "single item",
                     "Choose one small task", "Assisted", "Ask for fruit"):
             self.assertNotIn(cue, page)
         self.assertEqual(checkpoint.read_text(encoding="utf-8"), pending)
