@@ -66,7 +66,6 @@ function controls() {
   $("clear").disabled=!strokes.length||strokes.at(-1).tool==="clear";
 }
 function changed() {
-  queueFrame();
   $("result").hidden=true;
   controls();
   clearTimeout(timer);
@@ -103,7 +102,6 @@ canvas.onpointerdown=e=>{
   base.drawImage(canvas,0,0);
   active={ink,tool:name,width:+$("width").value*({marker:7,eraser:10}[name]||1),points:point(e)};
   paint(active);
-  queueFrame();
 };
 function move(e) {
   if(!active || e.pointerId!==pointer) return;
@@ -118,7 +116,6 @@ function move(e) {
   ctx.clearRect(0,0,canvas.width,canvas.height);
   ctx.drawImage(layer,0,0);
   paint(active);
-  queueFrame();
 }
 canvas.onpointermove=move;
 canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
@@ -160,86 +157,6 @@ function snapshot(){
   c.drawImage(canvas,0,0);
   return new Promise((ok,fail)=>out.toBlob(b=>b?ok(b):fail(new Error()),"image/png"));
 }
-// One in-flight frame and one pending refresh, even during long pen strokes.
-let session=null;
-function postLive(s,path,body){
-  return fetch(path,{method:"POST",body,headers:{"X-Board":"UniNotes-Board-v1","X-Live":s.id},
-    keepalive:path==="/stop",signal:AbortSignal.timeout(8000)});
-}
-async function stopLive(message){
-  const s=session;
-  if(!s)return;
-  session=null;
-  clearInterval(s.ping);
-  clearTimeout(s.timer);
-  $("live").setAttribute("aria-pressed","false");
-  $("live").textContent="حالت زنده";
-  $("sync").textContent=message;
-  try{
-    const response=await postLive(s,"/stop");
-    if(!response.ok && response.status!==409)throw new Error();
-  }catch{
-    if(!session)$("sync").textContent="ارسال متوقف شد. تأیید حذف تصویر موقت ممکن نشد.";
-  }
-}
-function disconnected(s){
-  if(s===session)stopLive("ارتباط قطع شد. تخته را دوباره اجرا کن.");
-}
-function queueFrame(){
-  const s=session;
-  if(!s||!s.ready)return;
-  s.dirty=true;
-  $("sync").textContent="در حال به‌روزرسانی تصویر…";
-  if(s.timer||s.busy)return;
-  s.timer=setTimeout(async()=>{
-    s.timer=null;
-    if(session!==s)return;
-    s.busy=true;
-    s.dirty=false;
-    try{
-      const image=await snapshot();
-      if(session!==s)return;
-      const response=await postLive(s,"/live",image);
-      if(!response.ok)throw new Error();
-      if(session===s&&!s.dirty)$("sync").textContent="تصویر به‌روز شد. در چت بگو «تخته رو ببین».";
-    }catch{disconnected(s)}
-    finally{
-      s.busy=false;
-      if(session===s && s.dirty)queueFrame();
-    }
-  },250);
-}
-$("live").onclick=async()=>{
-  if(session)return stopLive("حالت زنده خاموش شد.");
-  const s={id:crypto.randomUUID().replaceAll("-","")};
-  session=s;
-  $("sync").textContent="در حال اتصال به تختهٔ محلی…";
-  try{
-    const response=await postLive(s,"/start");
-    if(session!==s){
-      if(response.ok)postLive(s,"/stop").catch(()=>{});
-      return;
-    }
-    if(response.status===409){
-      session=null;
-      $("sync").textContent="حالت زنده در تب دیگری روشن است. اول آن را خاموش کن.";
-      return;
-    }
-    if(!response.ok)throw new Error();
-    s.ready=true;
-    $("live").setAttribute("aria-pressed","true");
-    $("live").textContent="قطع حالت زنده";
-    s.ping=setInterval(async()=>{
-      try{if(!(await postLive(s,"/ping")).ok)disconnected(s)}
-      catch{disconnected(s)}
-    },20000);
-    queueFrame();
-  }catch{disconnected(s)}
-};
-window.addEventListener("pagehide",()=>stopLive("حالت زنده خاموش شد."));
-document.addEventListener("visibilitychange",()=>{
-  if(document.hidden===false)queueFrame();
-});
 $("download").onclick=async()=>{
   const link=document.createElement("a");
   link.download="Uni-Notes-"+Date.now()+".png";
